@@ -1,0 +1,764 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>現代都市修仙遊戲 V0.1.20</title>
+<style>*{box-sizing:border-box;margin:0}body{background:#111;display:flex;justify-content:center;align-items:flex-start}#stage{position:fixed;top:-6px;left:50%;transform:translateX(-50%);width:min(100vw,56.25vh);aspect-ratio:9/16;overflow:hidden;font-family:"Noto Serif TC",serif}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#hero{position:absolute;left:50%;bottom:12%;height:78%;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}@keyframes breatheNpc{0%,100%{transform:scale(1,1)}50%{transform:scale(1.0156,1.0039)}}@keyframes breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.0156,1.0039)}}
+#top{position:absolute;top:0;left:0;width:100%}#top>img{width:100%;display:block}#dots img{width:78%;display:block;margin:auto}
+#mood{position:absolute;left:12.4%;top:24%;color:#ffe9b0;font-size:clamp(10px,2vw,15px);text-shadow:0 1px 3px #000}
+#date{position:absolute;left:43.05%;transform:translateX(-50%);top:26%;color:#fff;font-size:clamp(10px,2vw,15px);text-shadow:0 1px 3px #000;white-space:nowrap}
+#money{position:absolute;left:69%;top:22%;color:#ffe9b0;font-size:clamp(10px,2vw,16px)}
+#dots{position:absolute;left:79.4%;top:25%;width:18.5%;display:flex}
+#zone{position:absolute;left:3%;right:3%;bottom:15%;height:7.7%}
+#actions{display:flex;gap:2%;height:100%}.act{flex:1;position:relative;background:none;border:0;cursor:pointer}.act img{width:100%;height:100%;object-fit:fill}.act span{font-family:"DFKai-SB","KaiTi",serif;position:absolute;left:0;right:0;bottom:5%;z-index:6;text-align:center;color:#ffe9b0;font-size:clamp(14px,3vw,22px);text-shadow:0 0 4px #000,0 2px 3px #000,-1px 0 2px #000,1px 0 2px #000}
+#chat{display:none;position:absolute;left:0;right:0;bottom:0;height:250%;cursor:pointer}#chat img{width:100%;height:100%;object-fit:fill}
+#name{position:absolute;left:11%;top:5.5%;color:#ffe9b0;font-size:clamp(12px,2.6vw,19px)}#dlg{position:absolute;left:8%;top:28%;right:12%;color:#fff;font-size:clamp(12px,2.6vw,18px);line-height:1.6}
+#bot{z-index:70;position:absolute;bottom:0;left:0;width:100%}#bot img{width:100%;display:block}
+#ver{position:absolute;right:2%;top:8%;color:#fff8;font-size:12px}
+#bg{transform:translateY(-4%) scale(1.08)}
+#inkTrans{display:none;position:absolute;inset:0;z-index:104;background:#f3ead2;opacity:1;transition:opacity .35s}
+#inkTrans video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#inkLabel{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:64px;font-weight:900;letter-spacing:.3em;text-indent:.3em;color:#123a6b;text-shadow:0 2px 0 #f3ead2,0 0 24px rgba(243,234,210,.9);animation:inkLabel 2s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes inkLabel{0%{opacity:0;transform:translate(-50%,-50%) scale(1.25);filter:blur(6px)}35%{opacity:1;filter:blur(0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-54%) scale(1)}}
+#restEvent{display:none;position:absolute;inset:0;z-index:105;background:#f3ead2}
+#restEvent video,#restEvent img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#restEvent img{opacity:0;transition:opacity .8s}
+#gearHot{position:absolute;left:0;top:0;width:10%;height:6.5%;background:transparent;border:0;z-index:92;cursor:pointer}
+.homehot{position:absolute;z-index:20;cursor:pointer}
+#passerby{display:block;position:absolute;left:0;bottom:12%;height:72%;z-index:30;pointer-events:none;transform:translateX(-110%);transition:transform .6s ease;visibility:hidden}
+#zone{z-index:108}
+#mapov{z-index:112}
+#mood{left:calc(11.5% + 17px);top:calc(34% - 3px);font-size:clamp(9px,1.8vw,14px)}
+#date{left:calc(38% - 4px);top:calc(34% - 4px)}
+#money{left:calc(57% - 2px);top:calc(34% - 1px);font-size:clamp(8px,1.6vw,12px)}
+#dots{left:calc(69.3% - 3px);top:calc(16% + 7px);width:calc(29.5% - 6px);justify-content:space-between}
+#dots img{width:62%}
+#dlg{left:calc(8% + 10px)}
+#name{white-space:nowrap}
+#passerby.show{transform:translateX(0);visibility:visible}
+#passerby .art{height:100%;transform-origin:50% 100%;animation:breatheNpc 3.6s ease-in-out infinite}
+#passerby .tag{position:absolute;left:50%;top:0;transform:translate(-50%,-118%);white-space:nowrap;background:rgba(8,30,70,.9);border:1px solid #7fd4ff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;color:#ffe9b0}
+#passerby .aff-pop{position:absolute;left:50%;top:7%;white-space:nowrap;padding:3px 14px;border-radius:999px;background:rgba(8,30,70,.9);border:2px solid currentColor;font-size:20px;font-weight:900;animation:affPop 3s ease-out forwards}
+#passerby .aff-pop.up{color:#52ff8f}#passerby .aff-pop.down{color:#ff8a7a}
+@keyframes affPop{0%{opacity:0;transform:translate(-50%,14px) scale(.6)}15%{opacity:1;transform:translate(-50%,-16px) scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-68px)}}
+.float{position:absolute;font-weight:bold;font-size:17px;animation:up .6s forwards;transition:opacity .4s;text-shadow:0 1px 3px #000;z-index:130;background:rgba(4,16,40,.78);border:1px solid rgba(255,233,176,.55);border-radius:999px;padding:3px 14px;pointer-events:none}
+@keyframes up{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.dimmed{filter:brightness(.55) saturate(.7)!important}.speaking{filter:brightness(1.12) drop-shadow(0 0 14px rgba(255,230,160,.85))!important}
+.panel{display:none;position:absolute;inset:12% 7%;z-index:110;background:rgba(8,30,70,.97);border:2px solid #7fd4ff;border-radius:16px;padding:18px;overflow:auto;color:#eaf6ff;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.panel h2{font-size:20px;color:#ffe9b0}.panel .x{float:right;cursor:pointer;font-size:20px;color:#ffe9b0}
+.panel button{cursor:pointer}
+#gearMenu{inset:auto;left:4%;top:8%;width:72%;height:auto}
+#gearMenu button{display:block;width:100%;margin-top:10px;padding:12px;font-size:17px;font-weight:700;border-radius:12px;border:2px solid #7fd4ff;background:#123a6b;color:#ffe9b0}
+#gearMenu button:disabled{background:#33475e;color:#8aa;cursor:not-allowed}
+#gearStatus{min-height:1.5em;margin-top:10px;font-size:14px}
+#bookPick .prow,#people .prow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 8px;margin-top:10px;border:2px solid #7fd4ff;border-radius:14px;background:rgba(18,58,107,.9);color:#eaf6ff}
+#bookPick .prow img,#people .prow img{width:58px;height:58px;flex:none;object-fit:contain;border:2px solid #7fd4ff}
+#bookPick .prow b,#people .prow b{font-size:19px}#bookPick .prow span,#people .prow span{display:block;font-size:14px;opacity:.8}
+#statusPage,#bookPick{top:calc(12% - 50px);background:url(__ASSET0__) center/100% 100% no-repeat;border:none;padding:90px 44px 28px}
+.panel .x{display:inline-block;width:32px;height:32px;background:url(__ASSET1__) center/contain no-repeat;color:transparent;font-size:0}
+.panel .x:active{background-image:url(__ASSET2__)}
+#statusPage .tabs,#bookPick .tabs{display:flex;gap:8px;margin:14px 0 10px}
+#statusPage .tabs button,#bookPick .tabs button{flex:1;height:46px;padding:0 2px;font-size:16px;font-weight:700;border:none;background:url(__ASSET3__) center/100% 100% no-repeat;color:#cfe8ff}
+#statusPage .tabs button.sel,#bookPick .tabs button.sel{background-image:url(__ASSET4__);color:#ffe9b0}
+#statusPage h3{font-size:17px;margin:14px 0 6px;color:#ffe9b0;border-bottom:1px solid #7fd4ff;padding-bottom:3px}
+#statusPage .sub{font-size:13px;opacity:.85;line-height:1.6}
+#statusPage .row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:15px}
+#statusPage .row b{width:3.2em;flex:none}#statusPage .row .val{width:6.5em;flex:none;text-align:right}
+#statusPage .bar{flex:1;height:10px;background:#123a6b;border:1px solid #7fd4ff;border-radius:99px;overflow:hidden}
+#statusPage .bar i{display:block;height:100%;background:#7fd4ff}
+#statusPage .hex{display:block;margin:4px auto}#statusPage .note{font-size:13px;line-height:1.7;opacity:.9}
+#event{display:none;position:absolute;inset:0;z-index:115;background:rgba(0,0,20,.35);align-items:center;justify-content:center}
+#event>div{width:100%;background:none;border:none;padding:0}
+#event b,#eventtext{display:none}
+#eventbtns{display:flex;flex-direction:column;align-items:center;gap:16px}
+#eventbtns button{width:72%;aspect-ratio:1600/360;height:auto;padding:0;font-size:21px;font-weight:700;border:0;background:url(__ASSET5__) center/100% 100% no-repeat;color:#ffe9b0;text-shadow:0 1px 3px #000;cursor:pointer}
+#eventbtns button:active{background-image:url(__ASSET6__)}
+#eventbtns button:disabled{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
+#dice{display:none;position:absolute;inset:0;z-index:120;background:rgba(4,16,40,.9);color:#f3ead2;flex-direction:column;align-items:center;padding:4% 5%;overflow-y:auto}
+#dice h2{align-self:flex-start;font-size:22px;letter-spacing:.15em}
+#diceFate{align-self:flex-end;color:#e8c97a;font-weight:700;margin-top:-1.4em}
+#wheelWrap{position:relative;width:min(320px,80vw);aspect-ratio:1;flex:none;margin:14px auto 6px;overflow:hidden;border-radius:50%;container-type:inline-size}
+.ring{position:absolute;border-radius:50%;overflow:hidden;transform-origin:50% 50%;transition:transform 2.8s cubic-bezier(.12,.75,.08,1)}
+#wheelOuter{inset:0;border:3px solid #b8a888;background:repeating-conic-gradient(from -18deg,#3a3f45 0deg 18deg,#2c3036 18deg 36deg)}
+#wheelInner{inset:16.5%;border:2px solid #9a8c6c;background:repeating-conic-gradient(from -18deg,#454b52 0deg 18deg,#33373d 18deg 36deg)}
+.ring .num{position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;display:flex;align-items:center;justify-content:center;font-weight:900;color:#e6d9b8;pointer-events:none}
+#wheelOuter .num{font-size:7cqw}#wheelInner .num{font-size:6.4cqw;color:#f0dfae}
+#dicePointer{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid #d93a3a;z-index:4}
+#diceCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;height:30%;border-radius:50%;border:2px solid #9a8c6c;background:radial-gradient(circle,#565c63,#33373d);color:#f3ead2;font-size:6cqw;font-weight:900;cursor:pointer;z-index:3}
+#diceCenter.mod-up{color:#52ff8f}#diceCenter.mod-down{color:#ff8a7a}#diceCenter.final{color:#e8c97a}
+#diceModPop{position:absolute;left:50%;top:12%;transform:translate(-50%,8px);z-index:5;padding:4px 14px;border-radius:999px;background:rgba(8,30,70,.92);border:1px solid #7fd4ff;font-size:5cqw;font-weight:900;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+#diceModPop.show{opacity:1;transform:translate(-50%,0)}#diceModPop.up{color:#52ff8f}#diceModPop.down{color:#ff8a7a}
+#diceMax{margin:8px 0 4px;font-size:15px}#diceFormula{color:#e8c97a;min-height:1.4em;text-align:center;line-height:1.9}
+#diceFormula .mod-chip{display:inline-block;padding:1px 10px;margin:0 2px;border-radius:999px;background:rgba(0,0,0,.62);font-weight:900}
+#diceFormula .mod-plus{color:#52ff8f;border:1px solid #52ff8f}#diceFormula .mod-minus{color:#ff8a7a;border:1px solid #ff8a7a}
+#diceRanges{width:100%;margin-top:8px;line-height:1.9;font-size:16px}
+#diceRanges .row{padding:2px 8px;border-radius:8px}#diceRanges .row.hit{background:rgba(232,201,122,.22);outline:1px solid #e8c97a;font-weight:700}
+#diceRanges .rng{color:#e8c97a;font-weight:900;margin-right:8px}
+#diceBtns{display:flex;gap:10px;margin-top:14px;width:100%}
+#diceBtns button{flex:1;padding:12px 6px;font-size:16px;font-weight:700;border-radius:12px;border:2px solid #7fd4ff;background:#123a6b;color:#ffe9b0}
+#diceBtns button:disabled{background:#33475e;color:#8aa;cursor:not-allowed}
+.shoprow{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border:2px solid #2a6ea8;border-radius:14px;background:linear-gradient(180deg,#0d2c56,#081c3a)}
+.shoprow img{width:96px;height:46px;object-fit:contain}
+.shoprow button{width:88px;height:42px;flex:none;border-radius:12px;border:2px solid #39d0c0;background:linear-gradient(180deg,#14555a,#0d3a40);color:#eafffb;font-weight:700;font-size:17px}.shoprow button.soldout{border-color:#8a3a3a;background:#4a1414;color:#d8a7a7}
+.shoptab{flex:1;height:46px;border-radius:12px;border:2px solid #2a6ea8;background:#081c3a;color:#9fd8ff;font-size:22px;font-weight:700}
+.shoptab.sel{background:linear-gradient(180deg,#1d5a8a,#123a6b);color:#ffe9b0;border-color:#7fd4ff;box-shadow:inset 0 -3px 0 #e8b64c}
+</style></head><body>
+<div id="stage"><button id=mapbtn style="position:absolute;left:40%;bottom:0;width:20%;height:13%;background:transparent;border:0;z-index:90;cursor:pointer" onclick="if(!dlgActive&&!eventLocked){document.getElementById('mapov').style.display='block';document.getElementById('zone').style.visibility='hidden'}"></button><div id="mapov" style="position:absolute;inset:0;background:rgba(0,0,20,.55);display:none;z-index:95" onclick="this.style.display='none';document.getElementById('zone').style.visibility=''"><img src="__ASSET7__" style="width:84%;margin:20.5% 8%;max-height:74%;object-fit:contain;border-radius:12px"><img src="__ASSET8__" style="position:absolute;left:6%;top:10.2%;width:88%;aspect-ratio:3/4;pointer-events:none"><button style="position:absolute;left:22%;top:23%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('家')">家</button><button style="position:absolute;left:72%;top:31%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('學校')">學校</button><button style="position:absolute;left:38%;top:47%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('巷口商店')">巷口商店</button><button style="position:absolute;left:80%;top:60%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('補習班')">補習班</button><button style="position:absolute;left:28%;top:69%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('公園')">公園</button><button style="position:absolute;left:50%;transform:translateX(-50%);bottom:15.5%;width:34%;background:none;border:0;padding:0;cursor:pointer" onclick="event.stopPropagation();document.getElementById('mapov').style.display='none';document.getElementById('zone').style.visibility=''"><img src="__ASSET9__" style="width:100%;display:block"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffe9b0;font-size:15px;text-shadow:0 1px 3px #000">關閉地圖</span></button></div><img id="bg" src="__ASSET10__">
+<img id="hero" src="__ASSET11__">
+<img id="npc" src="__ASSET12__" style="position:absolute;left:-4%;bottom:12%;height:72%;display:none;transform-origin:50% 100%;animation:breatheNpc 3.6s ease-in-out infinite"><div id="top"><img src="__ASSET13__"><div id="mood">心相 50</div><div id="date">三月上旬・早</div><div id="money">1,250</div><div id="dots"><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET14__" style="width:72%"></span><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET15__" style="width:72%"></span><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET16__" style="width:72%"></span><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET17__" style="width:72%"></span></div></div>
+<div id="ver">V0.1.20</div>
+<div id="zone"><div id="actions"></div><div id="chat"><img src="__ASSET18__"><div id="name">龍婧・主角</div><div id="dlg"></div></div></div>
+
+<button id="gearHot" aria-label="設定" onclick="openGearMenu(event)"></button>
+<div id="passerby"><img class="art" id="passerArt" alt="路人"><span class="tag" id="passerTag">路人甲</span></div>
+<div class="panel" id="library"><h2>圖書館・書單<span class="x" onclick="closePanel('library')">✕</span></h2><div id="libitems" style="margin-top:26px"></div></div>
+<div class="panel" id="shop"><h2>商店・購物清單<span class="x" onclick="closePanel('shop')">✕</span></h2><div id="shopitems"></div></div>
+<div class="panel" id="bookPick"><span class="x" onclick="closePanel('bookPick')">✕</span><div id="booklist"></div></div>
+<div class="panel" id="people"><h2>好像有其他人<span class="x" onclick="closePanel('people')">✕</span></h2><div id="peoplelist"></div></div>
+<div class="panel" id="gearMenu"><h2>設定<span class="x" onclick="closePanel('gearMenu')">✕</span></h2>
+<button type="button" onclick="saveGame()">存檔</button>
+<button type="button" id="loadBtn" onclick="loadGame()">讀檔</button>
+<button type="button" id="newBtn" onclick="newGame()">新遊戲</button>
+<div id="gearStatus"></div></div>
+<div class="panel" id="statusPage"><span class="x" onclick="closePanel('statusPage')">✕</span><div id="statusBody"></div></div>
+<div id="event"><div><b style="font-size:20px;color:#ffe9b0">小事件・撿到錢包</b><p id="eventtext" style="margin:12px 0;line-height:1.7"></p><div id="eventbtns"></div></div></div>
+<div id="dice"><h2>檢定結果……</h2><div id="diceFate"></div>
+<div id="wheelWrap"><div class="ring" id="wheelOuter"></div><div class="ring" id="wheelInner"></div><button id="diceCenter">啟動</button><div id="dicePointer"></div><div id="diceModPop"></div></div>
+<div id="diceMax">[基礎骰子最大上限：99]　內圈十位・外圈個位</div><div id="diceFormula"></div>
+<div id="diceRanges"></div><div id="diceBtns"></div></div>
+<div id="inkTrans"><video id="inkVideo" muted playsinline></video><div id="inkLabel"></div></div><div id="restEvent"><video id="restVideo" muted playsinline></video><img id="restImg" alt="休息事件"></div><div id="bot"><img src="__ASSET19__"></div></div>
+<script>
+const DATA={"rooms": {"morning": "__ASSET20__", "noon": "__ASSET21__", "sunset": "__ASSET22__", "night": "__ASSET23__"}, "scenes": {"學校": {"morning": "__ASSET24__", "noon": "__ASSET25__", "sunset": "__ASSET26__", "night": "__ASSET27__"}, "巷口商店": {"morning": "__ASSET28__", "noon": "__ASSET29__", "sunset": "__ASSET30__", "night": "__ASSET31__"}, "公園": {"morning": "__ASSET32__", "noon": "__ASSET33__", "sunset": "__ASSET34__", "night": "__ASSET35__"}, "補習班": {"morning": "__ASSET36__", "noon": "__ASSET37__", "sunset": "__ASSET38__", "night": "__ASSET39__"}}, "expr": {"despair": "__ASSET40__", "low": "__ASSET41__", "normal": "__ASSET42__", "high": "__ASSET43__", "veryhigh": "__ASSET44__"}, "shoes": {"despair": "__ASSET45__", "low": "__ASSET46__", "normal": "__ASSET47__", "high": "__ASSET48__", "veryhigh": "__ASSET49__"}, "shopIcons": ["__ASSET50__", "__ASSET51__", "__ASSET52__", "__ASSET53__", "__ASSET54__", "__ASSET55__", "__ASSET56__", "__ASSET57__"], "passerArt": {"jia": "__ASSET58__", "yi": "__ASSET59__", "bing": "__ASSET60__", "ding": "__ASSET61__", "npc-brother-longting-home": "__ASSET62__", "npc-brother-longting-out": "__ASSET63__", "npc-father-longshichang-home": "__ASSET64__", "npc-father-longshichang-out": "__ASSET65__", "npc-grandfather-longtianfu-home": "__ASSET66__", "npc-grandfather-longtianfu-out": "__ASSET67__", "npc-grandmother-caifengzhu-home": "__ASSET68__", "npc-grandmother-caifengzhu-out": "__ASSET69__", "npc-guchangqing": "__ASSET70__", "npc-luxingzhou": "__ASSET71__", "npc-mother-hewanting-home": "__ASSET72__", "npc-mother-hewanting-out": "__ASSET73__", "npc-principal-liaoqinghe": "__ASSET74__", "npc-student-fangyinuo": "__ASSET75__", "npc-student-hongyikai": "__ASSET76__", "npc-student-huangyushan": "__ASSET77__", "npc-student-jiangcaijie": "__ASSET78__", "npc-student-linjiawei": "__ASSET79__", "npc-student-zhengyizhen": "__ASSET80__", "npc-suwanqing": "__ASSET81__", "npc-teacher-kejingyi": "__ASSET82__"}, "phone": {"ui-character-intro-frame": "__ASSET83__", "ui-intro-nameplate": "__ASSET84__", "ui-intro-tag": "__ASSET85__", "ui-intro-desc-box": "__ASSET86__", "ui-intro-continue-arrow": "__ASSET87__", "ui-phone-frame": "__ASSET88__", "ui-phone-contact-row": "__ASSET89__", "ui-phone-contact-row-selected": "__ASSET90__", "ui-phone-bubble-in": "__ASSET91__", "ui-phone-bubble-out": "__ASSET92__", "ui-phone-reply-btn": "__ASSET93__", "ui-phone-reply-btn-pressed": "__ASSET94__", "ui-friends-frame": "__ASSET95__", "ui-friend-row": "__ASSET96__", "ui-friend-tier-tag-red": "__ASSET97__", "ui-friend-tier-tag-yellow": "__ASSET98__", "ui-friend-tier-tag-white": "__ASSET99__", "ui-friend-tier-tag-green": "__ASSET100__", "ui-friend-star-on": "__ASSET101__", "ui-friend-star-off": "__ASSET102__", "ui-bedside-phone-icon": "__ASSET103__", "ui-bedside-phone-icon-badge": "__ASSET104__", "ui-notify-dot": "__ASSET105__"}};
+const REST_IMGS={"gooddream": "__ASSET106__", "normal": "__ASSET107__", "nightmare": "__ASSET108__", "insomnia": "__ASSET109__"};const REST_VIDEO='__ASSET110__';const INK_VIDEOS={"家": "__ASSET111__", "學校": "__ASSET112__", "巷口商店": "__ASSET113__", "公園": "__ASSET114__", "補習班": "__ASSET115__"};const READ_IMGS={"cleaning": "__ASSET116__", "serious": "__ASSET117__", "normal": "__ASSET118__", "asleep": "__ASSET119__"};const WASH_IMG='__ASSET120__';const TRAIN_IMGS={"stretch": "__ASSET121__", "light": "__ASSET122__", "exhausted": "__ASSET123__", "injured": "__ASSET124__"};const WORK_IMGS={"smooth": "__ASSET125__", "mess": "__ASSET126__", "wind": "__ASSET127__", "trouble": "__ASSET128__"};const CLASS_IMGS={"focus": "__ASSET129__", "ask": "__ASSET130__", "insight": "__ASSET131__", "sleep": "__ASSET132__", "loyal": "__ASSET133__", "prank": "__ASSET134__"};
+const JOG_IMGS={"normal": "__ASSET135__", "long": "__ASSET136__", "fall": "__ASSET137__", "allout": "__ASSET138__"};const STROLL_IMGS={"normal": "__ASSET139__", "smooth": "__ASSET140__", "bad": "__ASSET141__", "special": "__ASSET142__"};const SPORT_IMGS={"tennis": "__ASSET143__", "karate": "__ASSET144__", "rooftop": "__ASSET145__", "baseball": "__ASSET146__"};const CHESS_IMGS={"normal": "__ASSET147__", "smooth": "__ASSET148__", "fierce": "__ASSET149__", "losing": "__ASSET150__"};
+const LIBRARIAN='__ASSET151__';const BOOKIMGS={"\u91d1\u5eb8\u5c0f\u8aaa": "__ASSET152__", "\u804a\u9f4b": "__ASSET153__", "\u8098\u5f8c\u5099\u6025\u65b9": "__ASSET154__", "\u822c\u82e5\u6ce2\u7f85\u5bc6\u5fc3\u7d93": "__ASSET155__", "\u570b\u4e2d\u8ab2\u672c": "__ASSET156__", "\u570b\u4e2d\u5236\u670d": "__ASSET157__", "\u767d\u85e5\u6c34": "__ASSET158__", "\u50b3\u627f\u7389\u73ee": "__ASSET159__", "\u9632\u72fc\u5674\u9727": "__ASSET160__", "\u9632\u72fc\u8b66\u5831": "__ASSET161__", "\u62c9\u50b7": "__ASSET162__", "\u5916\u50b7": "__ASSET163__", "\u808c\u8089\u9b06\u5f1b\u5291": "__ASSET164__"};const INV={"frame": "__ASSET165__", "slot": "__ASSET166__", "slot-selected": "__ASSET167__", "tab-selected": "__ASSET168__", "tab-unselected": "__ASSET169__"};const INVB={"use": "__ASSET170__", "equip": "__ASSET171__", "detail": "__ASSET172__"};
+const $=id=>document.getElementById(id);
+const phases=['早','午','夕','晚'],keys=['morning','noon','sunset','night'];
+let pi=0,mood=50,day=1,money=999999,curLoc='家';
+let dlgActive=true,eventLocked=false,walletDlgStep=0;
+let virtue=10,appearance=18,fate=5,jiahuoAff=0,walletEventDone=false,walletOwner=null;
+const bag={'國中課本':1,'般若波羅密心經':1,'國中制服':1,'白藥水':3,'傳承玉珮':1};let shopMode='buy';
+const BOOKS=['國中課本','般若波羅密心經','金庸小說','聊齋','肘後備急方'];let libAff=0;let borrowDay={},libBanUntil=0;let bookProg={},skills={};
+const shopList=[['防狼噴霧',1000],['防狼警報',1500],['白藥水',500],['肌肉鬆弛劑',500]];let shopBought={};let shopBoughtKey='';
+const locActions={'家':[['閱讀',2],['鍛鍊',-5],['休息',10],['好像有其他人',0]],'學校':[['上課',-3],['課後',6],['圖書館',3],['好像有其他人',0]],'巷口商店':[['打工',-4],['購物',8],['聊天',5]],'公園':[['太極',6],['慢跑',-4],['散步',9],['好像有其他人',0]],'補習班':[['上課',-3],['自習',2],['問問題',4]]};
+const roles={'龍婧':'主角','賈霍':'雜貨店老闆'};
+const ACTFRAME='__ASSET173__';
+const DOT_ON='__ASSET174__',DOT_OFF='__ASSET175__';
+const ACTICONS={"閱讀": "__ASSET176__", "鍛鍊": "__ASSET177__", "休息": "__ASSET178__", "打工": "__ASSET179__", "購物": "__ASSET180__", "聊天": "__ASSET181__", "上課": "__ASSET182__", "課後": "__ASSET183__", "圖書館": "__ASSET184__", "太極": "__ASSET185__", "慢跑": "__ASSET186__", "散步": "__ASSET187__", "好像有其他人": "__ASSET188__", "自習": "__ASSET189__", "問問題": "__ASSET190__"};
+
+function renderTop(){
+ $('mood').textContent='心相 '+mood;
+ const m=['一','二','三','四','五','六','七','八','九','十','十一','十二'][(2+Math.floor((day-1)/30))%12];
+ const x=['上旬','中旬','下旬'][Math.floor(((day-1)%30)/10)];
+ $('date').textContent=m+'月'+x;
+ $('money').textContent=money.toLocaleString();
+ $('dots').innerHTML=[0,1,2,3].map(i=>'<span style="display:inline-block;text-align:center;flex:1"><img src="'+(i>=pi?DOT_ON:DOT_OFF)+'" style="width:72%"></span>').join('');
+}
+function heroSrc(){const E=curLoc==='家'?DATA.expr:DATA.shoes;return mood<20?E.despair:mood<40?E.low:mood<60?E.normal:mood<80?E.high:E.veryhigh}
+function setMood(v){mood=Math.max(0,Math.min(100,v));$('hero').src=heroSrc();renderTop()}
+function updateRoom(){$('bg').src=curLoc==='家'?DATA.rooms[keys[pi]]:DATA.scenes[curLoc][keys[pi]]}
+function setSpeaker(n){const h=$('hero'),p=$('npc');h.classList.remove('dimmed','speaking');p.classList.remove('dimmed','speaking');
+ if(!n)return;const npcTalk=n!=='龍婧';h.classList.add(npcTalk?'dimmed':'speaking');
+ if(p.style.display!=='none')p.classList.add(npcTalk?'speaking':'dimmed')}
+let dlgPages=[],dlgPage=0;
+function splitTalk(t){ // 一格最多3行約54字，句號處斷
+ const parts=t.match(/[^。！？]*[。！？]?/g).filter(x=>x);const pages=[];let cur='';
+ parts.forEach(pt=>{if(cur&&cur.length+pt.length>54){pages.push(cur);cur=pt}else cur+=pt});
+ if(cur)pages.push(cur);return pages.length?pages:[t]}
+function showDlgPage(){$('dlg').textContent=dlgPages[dlgPage]+(dlgPage<dlgPages.length-1?' ▼':'')}
+let _ac=null;
+function floatStat(txt,dy){if(window.__deferFloat){window.__floatQ.push([txt,dy]);return}sfxPluck(!txt.includes('-'));const f=document.createElement('div');f.className='float';f.textContent=txt;
+ f.style.color=txt.includes('-')?'#ff8a7a':'#52ff8f';f.style.right='4%';f.style.top=(16+document.querySelectorAll('.float').length*5)+'%';
+ $('stage').appendChild(f);if(!dlgActive)setTimeout(()=>{f.style.opacity='0';setTimeout(()=>f.remove(),400)},2000)}
+function pickW(a){const F=['跌倒','不順','受傷','爆炸','睡著','處罰','惡夢','失眠','讀不下去','擊中','連敗'];const fails=a.filter(o=>F.some(f=>(o.name||'').includes(f))),oks=a.filter(o=>!fails.includes(o));if(fails.length&&oks.length){const p=mood<=0?0.4:mood<20?0.2:null;if(p!==null)return Math.random()<p?fails[Math.floor(Math.random()*fails.length)]:oks[Math.floor(Math.random()*oks.length)]}const w=a.map(o=>F.some(f=>(o.name||'').includes(f))?1:3);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){r-=w[i];if(r<0)return a[i]}return a[0]}
+function talk(t,n){if(n===undefined)n='龍婧';setSpeaker(n||'龍婧');dlgActive=true;
+ $('actions').style.display='none';$('chat').style.display='block';
+ $('name').innerHTML=n+(roles[n]?' <small style="font-size:.6em;opacity:.85">'+roles[n]+'</small>':'');
+ dlgPages=splitTalk(t);dlgPage=0;showDlgPage();
+ const p=PASSERS.find(x=>x.name===n);if(p){showPasser(p);if(eventLocked&&passerTimer)clearTimeout(passerTimer)}else if(n&&!eventLocked)hidePasser();const pb=document.getElementById('passerby');if(pb)pb.style.filter=n&&p?'':'brightness(.55)'}
+function sfxPluck(up){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();
+ if(_ac.state==='suspended')_ac.resume();
+ const freq=up?523.25:392,sr=_ac.sampleRate,dur=1.8;
+ const buf=_ac.createBuffer(1,sr*dur,sr),d=buf.getChannelData(0);
+ const N=Math.round(sr/freq),ring=new Float32Array(N);
+ let prev=0;for(let i=0;i<N;i++){const w=Math.random()*2-1;prev=prev*.72+w*.28;ring[i]=prev}
+ let idx=0;
+ for(let i=0;i<d.length;i++){const cur=ring[idx],nxt=ring[(idx+1)%N];
+  const v=0.9945*0.5*(cur+nxt);ring[idx]=v;d[i]=cur;idx=(idx+1)%N}
+ const src=_ac.createBufferSource();src.buffer=buf;
+ const lp=_ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;lp.Q.value=.4;
+ const g=_ac.createGain(),t=_ac.currentTime;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.34,t+.035);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ src.connect(lp).connect(g).connect(_ac.destination);src.start()}catch(e){}}
+function endDlg(){document.querySelectorAll('.float').forEach(f=>setTimeout(()=>{f.style.opacity='0';setTimeout(()=>f.remove(),400)},2000));dlgActive=false;doAdvance();setSpeaker(null);$('chat').style.display='none';$('actions').style.display='flex';if(window.__afterDlg){const f=window.__afterDlg;window.__afterDlg=null;if(f===flushFloats&&curLoc!=='巷口商店'){$('hero').style.left='50%';hidePasser()}f()}else{eventLocked=false;if(curLoc!=='巷口商店'){$('hero').style.left='50%';hidePasser()}}}
+let restShowing=false;
+function advanceDlg(){
+ if(dlgPage<dlgPages.length-1){dlgPage++;showDlgPage();return}
+ if(restShowing){restShowing=false;$('restEvent').style.display='none';endDlg();return}
+ if(walletDlgStep===1){walletDlgStep=2;talk('是錢包耶！是誰的呢？？');return}
+ if(walletDlgStep===2){walletDlgStep=0;showWalletChoices();return}
+ if(walletDlgStep===3){walletDlgStep=0;eventLocked=false;talk('來到公園。');return}
+ endDlg()}
+$('stage').addEventListener('click',function(ev){
+ if(!dlgActive)return;
+ if(ev.target.closest('#gearHot,#gearMenu,#statusPage,#shop,#people,#event,#dice,#mapov,#bot,button'))return;
+ advanceDlg()},true);
+function homeHot(t){if(dlgActive||eventLocked||curLoc!=='家')return;talk(t)}
+function setActions(){
+ const A=$('actions');A.innerHTML='';
+ locActions[curLoc].filter(a=>(a[0]!=='太極'||window.__taichiUnlocked)&&!(curLoc==='學校'&&pi===3)).forEach(function(a){
+  const b=document.createElement('button');b.className='act';
+  const ic=ACTICONS[a[0]];
+  b.innerHTML='<img src="'+ACTFRAME+'">'+(ic?'<img src="'+ic+'" style="position:absolute;left:50%;top:-22%;transform:translateX(-50%);width:42%;height:auto;z-index:5">':'')+'<span'+(ic?'':' style="bottom:32%"')+'>'+a[0]+'</span>';
+  b.onclick=function(){if(dlgActive||eventLocked)return;
+   if(a[0]==='購物')openShop();else if(a[0]==='好像有其他人')openPeopleList();else if(a[0]==='休息'&&curLoc==='家')restEvent();else if(a[0]==='閱讀')openBookPick();else if(a[0]==='慢跑')jogAct();else if(a[0]==='散步')strollAct();else if(a[0]==='上課'&&curLoc==='學校')classAct();else if(a[0]==='圖書館')libraryAct();else if(a[0]==='課後')showEvent('',[['運動',()=>{closeEvent();eventLocked=false;afterSchool('運動')}],['棋藝',()=>{closeEvent();eventLocked=false;afterSchool('棋藝')}]]);else if(a[0]==='打工')workJob();else if(a[0]==='鍛鍊')train(TRAIN_OPTS.indexOf(pickW(TRAIN_OPTS)));else act(a[0],a[1])};
+  A.appendChild(b)});
+}
+let pendingAdvance=false;
+function advancePhase(){pendingAdvance=true}
+function doAdvance(){if(!pendingAdvance)return;const _act=statusFx.filter(x=>!x.fresh);statusFx.forEach(x=>delete x.fresh);if(_act.length){setMood(mood-10*_act.length);floatStat('-'+(10*_act.length)+' 心相（狀態）');setTimeout(()=>{const _exp=_act.filter(x=>x.left<=1),_rem=_act.filter(x=>x.left>1);const _parts=_rem.map(x=>x.n==='拉傷'?'啊……腳踝扭到了，我扶著牆慢慢走，一跛一跛的。':'嘶……碰到就好痛，貼上OK繃，瘀青還在隱隱作痛。');if(_exp.length){const _F=heroGender!=='male';let _base,_diff;if(_exp.length>=2){_base=_F?'腳踝不卡了，傷口也好了。全身輕鬆，終於都恢復了！':'腳能跑、傷不痛，兩個一起好。總算回到正常狀態了。';_diff={temperLow:'兩個一起好，之前真的有點怕。',temperHigh:'我就說我恢復力超強，兩個一起畢業！',worldlyLow:'都好了，之後做事穩一點就好。',worldlyHigh:'滿血復活，明天什麼活動都來吧！',moralLow:'倒楣了這麼多天，總算還我公道。',moralHigh:'謝謝這幾天照顧我的人，都記在心裡。'}}else if(_exp[0].n==='拉傷'){_base=_F?'咦，腳踝不卡了。轉一轉……真的好了，終於可以正常走路了。':'腳踝鬆開了。踩下去不痛，拉傷總算好了。';_diff={temperLow:'之前一直怕它好不了，害我擔心好幾天。',temperHigh:'早就說沒事了，這點小傷算什麼。',worldlyLow:'好了就好，之後走路要小心一點。',worldlyHigh:'滿血復活！明天就去公園跑兩圈！',moralLow:'哼，害我少打了好幾天球，虧大了。',moralHigh:'謝謝這幾天大家讓我，之後換我幫忙。'}}else{_base=_F?'OK繃撕掉了，傷口結痂也掉了。皮膚摸起來平平的，好了。':'瘀青退了，碰到也不痛了。外傷總算好透了。';_diff={temperLow:'之前洗澡碰到水都怕，總算不用提心吊膽了。',temperHigh:'這點擦傷，早就不痛了，今天只是正式畢業。',worldlyLow:'好了就好，之後不要再毛毛躁躁的。',worldlyHigh:'滿血復活！這點小傷，早就忘記它了。',moralLow:'害我貼了好幾天OK繃，醜死了。',moralHigh:'還好沒留疤，謝謝當時幫我擦藥的人。'}}_parts.push(diffSentence(_diff)+_base)}talk(_parts.join(' '))},100)}tickStatus();pendingAdvance=false;pi++;if(pi>3){pi=0;day+=10}renderTop();updateRoom();setActions();if(curLoc==='學校'&&pi===3)setTimeout(()=>talk('天色暗了，學校已經關閉。'),50)}
+let inkBusy=false;
+function inkTransition(label,cb){document.querySelectorAll('.float').forEach(f=>f.remove());
+ if(inkBusy)return;inkBusy=true;eventLocked=true;$('zone').style.visibility='hidden';
+ const ov=$('inkTrans'),v=$('inkVideo'),lb=$('inkLabel');
+ lb.textContent=label;lb.style.animation='none';void lb.offsetWidth;lb.style.animation='';
+ ov.style.opacity='1';ov.style.display='block';
+ v.src=INK_VIDEOS[curLoc]||INK_VIDEOS['家'];v.currentTime=0;
+ let done=false;
+ const finish=()=>{if(done)return;done=true;v.pause();ov.style.opacity='0';$('zone').style.visibility='';
+  setTimeout(()=>{ov.style.display='none';inkBusy=false;eventLocked=false;cb()},360)};
+ v.onended=finish;ov.onclick=finish;
+ const pr=v.play();if(pr&&pr.catch)pr.catch(()=>setTimeout(finish,500));
+ setTimeout(finish,2400);
+}
+function act(name,dm){inkTransition(name,()=>actApply(name,dm))}
+function actApply(name,dm){
+ setMood(mood+dm);
+ floatStat((dm>=0?'+':'')+dm+' 心相');
+ const before=day;advancePhase();
+ talk(name+'結束。');
+}
+const REST_OUTCOMES=[{"key": "gooddream", "mood": 70, "female": ["夢裡是淡淡的水墨山水，我沿著霧氣繚繞的河慢慢走。", "醒來時三花貓坐在枕邊，胸口暖暖的，像充飽了電。"], "male": ["夢裡有一條霧霧的河，我沿著河走，遠處亮著燈。", "睜開眼，窗外圓山飯店在晨光裡，心情莫名地好。"], "diff": {"temperLow": "要是能一直這麼安心就好了。", "temperHigh": "夢裡的我走得好快，好像什麼地方都去得了。", "worldlyLow": "夢裡的一切都安安靜靜、整整齊齊的。", "worldlyHigh": "夢裡想走就走、想停就停，痛快得很。", "moralLow": "這麼好的夢，最好只有我一個人知道。", "moralHigh": "醒來想把這份好心情，也分給身邊的人。"}}, {"key": "normal", "mood": 50, "female": ["這一覺睡得很沉，什麼夢都沒記住，只聽見三花貓換姿勢。", "窗簾邊透進一線光，我伸了個大懶腰，身體輕鬆不少。"], "male": ["我倒頭就睡，連夢都沒做，三花貓在床尾打呼嚕。", "醒來時圓山飯店還籠著薄霧，精神恢復了大半。"], "diff": {"temperLow": "睡飽了，好像也沒那麼怕今天了。", "temperHigh": "精神來了，今天放馬過來吧！", "worldlyLow": "先把被子摺好，再開始今天吧。", "worldlyHigh": "頭髮亂就亂吧，先去吃早餐最重要。", "moralLow": "睡得這麼好，今天誰也別想叫我多做事。", "moralHigh": "睡飽了，今天也要好好對待身邊的人。"}}, {"key": "nightmare", "mood": -10, "female": ["夢裡我背著書包狂奔，考場就在前面，門卻怎麼跑都跑不到。", "猛然睜開眼，心臟砰砰跳，慶幸那只是夢。"], "male": ["夢裡我衝進考場，摸遍口袋，准考證就是不見了。", "嚇醒時滿頭汗，三花貓抬頭看我一眼，又趴回去。"], "diff": {"temperLow": "我就知道，我一定會把事情搞砸……", "temperHigh": "不行，冷靜下來，一定還有辦法！", "worldlyLow": "在考場門口慌成這樣，太丟臉了……", "worldlyHigh": "管他的，先衝進去再說！", "moralLow": "都是別人的錯，我才不會這麼倒楣。", "moralHigh": "就算遲到，也不能推開別人硬闖啊。"}}, {"key": "insomnia", "mood": -30, "female": ["我在床上翻來覆去，腦袋全是沒背完的單字和明天的行程。", "天色慢慢亮了，我眼睛乾澀，只想跟棉被再談判一下。"], "male": ["我盯著天花板數羊，越數越清醒，三花貓倒是睡得很香。", "鬧鐘響起時頭有點重，今天大概會很難熬。"], "diff": {"temperLow": "越想越怕明天考不好，根本停不下來。", "temperHigh": "沒關係，明天我照樣撐得住。", "worldlyLow": "半夜翻身吵到貓，好像有點對不起牠。", "worldlyHigh": "睡不著就不睡了，起來喝杯水再說。", "moralLow": "明天上課打瞌睡，就說是貓吵的。", "moralHigh": "再怎麼累，明天答應同學的事還是要做到。"}}];
+function restEvent(){
+ document.querySelectorAll('.float').forEach(f=>f.remove());
+ if(eventLocked)return;eventLocked=true;$('zone').style.visibility='hidden';
+ const o=pickW(REST_OUTCOMES);
+ const ov=$('restEvent'),v=$('restVideo'),im=$('restImg');
+ im.style.opacity='0';im.src=REST_IMGS[o.key];
+ ov.style.display='block';v.style.display='block';v.src=REST_VIDEO;v.currentTime=0;
+ let done=false;
+ const finish=()=>{if(done)return;done=true;v.pause();v.style.display='none';
+  im.style.opacity='1';$('zone').style.visibility='';setMood(mood+o.mood);advancePhase();
+  eventLocked=false;restShowing=true;floatStat((o.mood>0?'+':'')+o.mood+' 心相');talk(composeCopy(o))};
+ v.onended=finish;ov.onclick=finish;
+ const pr=v.play();if(pr&&pr.catch)pr.catch(()=>setTimeout(finish,600));
+ setTimeout(finish,2600);
+}
+function showBookTab(i,btn){document.querySelectorAll('#bookPick .btab').forEach((el,j)=>el.style.display=j===i?'block':'none');
+ document.querySelectorAll('#bookPick .tabs button').forEach((el,j)=>el.classList.toggle('sel',j===i))}
+function openBookPick(){
+ if(eventLocked)return;
+ const owned=BOOKS.filter(b=>(bag[b]||0)>0);
+ const rows=owned.length?owned.map(b=>{const p=bookProg[b]||0,lv=Math.floor(p/5),g=Math.floor(lv/2);
+  const fx=b==='金庸小說'?('閱讀 LV'+lv+'（'+(p%5)+'/5）・處世 '+g+'/5・學問 '+g+'/5・武學常識 '+(skills['武學常識']||0)+'/1'):b==='聊齋'?('閱讀 LV'+lv+'（'+(p%5)+'/5）・性情- '+g+'/5・學問 '+g+'/5・鬼神常識 '+(skills['鬼神常識']||0)+'/1'):b==='般若波羅密心經'?('<span style="color:'+(attrs.learning>=10?'#52ff8f':'#ff8a7a')+'">需學問10</span>・悟性 '+(p>=15?1:0)+'/1・佛學 '+(skills['佛學']||0)+'/1・性情- '+Math.floor(([0,1,3,6,10,15].filter(t=>p>=t).length-1)*3/5)+'/3・修養 '+Math.floor(([0,1,3,6,10,15].filter(t=>p>=t).length-1)*3/5)+'/3'):b==='肘後備急方'?('閱讀 LV'+lv+'（'+(p%5)+'/5）・學問 '+g+'/5・悟性 '+Math.floor(lv*2/10)+'/2・體質 '+Math.floor(lv*3/10)+'/3・醫術 '+(skills['醫術']||0)+'/1'):'學問上限 30（目前 '+attrs.learning+'/30）・每次學問+2';
+  return '<button class="prow" style="display:flex;align-items:center;gap:8px;text-align:left" onclick="closePanel(\'bookPick\');readBook(\''+b+'\')">'+(BOOKIMGS[b]?'<img src="'+BOOKIMGS[b]+'" style="width:64px;height:64px;object-fit:contain">':'')+'<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;white-space:nowrap"><b>'+b+((b==='般若波羅密心經'?p>=15:p>=50)?'【已讀完】':'')+'</b>'+(b==='般若波羅密心經'?'<span>LV'+([0,1,3,6,10,15].filter(t=>p>=t).length-1)+'（'+(p-[0,1,3,6,10,15][[0,1,3,6,10,15].filter(t=>p>=t).length-1])+'/'+[1,2,3,4,5,5][[0,1,3,6,10,15].filter(t=>p>=t).length-1]+'）</span>':'')+'</div><div>'+fx+'</div></div></button>'}).join('')
+  :'<div class="note">道具欄裡沒有書，先去巷口商店逛逛吧。</div>';
+ $('booklist').innerHTML='<h2>閱讀</h2>'
+  +'<div class="tabs"><button class="sel" onclick="showBookTab(0,this)">書籍</button><button onclick="showBookTab(1,this)">功法</button><button onclick="showBookTab(2,this)">天書</button></div>'
+  +'<div class="btab">'+rows+'</div><div class="btab" style="display:none"><div class="note">尚無功法。</div></div><div class="btab" style="display:none"><div class="note">尚無天書。</div></div>';
+ $('bookPick').style.display='block';
+}
+const READ_OUTCOMES=[{"name": "普通的閱讀", "learn": 2, "mood": -5, "female": ["我坐在書桌前，一頁一頁讀著課本，窗外圓山飯店亮著燈。", "三花貓在床上睡著，我把剛讀懂的地方又看了一遍。"], "male": ["我把課本攤在書桌上，慢慢往下讀，窗外是圓山飯店的燈。", "床上的三花貓翻了個身，我揉揉眼睛，繼續看下一頁。"], "diff": {"temperLow": "要是考不好怎麼辦……先別想，讀完再說。", "temperHigh": "這點內容難不倒我，照這個速度讀下去。", "worldlyLow": "坐姿要端正，筆記也要寫得整整齊齊才行。", "worldlyHigh": "我翹著椅腳，讀到哪算哪，舒服最重要。", "moralLow": "讀書歸讀書，待會兒的零食我可要先藏好。", "moralHigh": "讀懂了，明天還能講給同學聽。"}}, {"name": "讀不下去整理了房間", "learn": 0, "mood": 20, "female": ["課本上的字怎麼都看不進去，我乾脆站起來整理書桌和書櫃。", "房間變整齊了，心情意外清爽，課本明天再說吧。"], "male": ["盯著課本半天沒進展，我索性把房間大掃除了一遍。", "桌面空了、地板亮了，逃避讀書也能逃得很有成就感。"], "diff": {"temperLow": "其實我有點怕一坐回去，又什麼都讀不進去。", "temperHigh": "讀不下就換個方式，先動起來再說！", "worldlyLow": "東西不歸位，我看著就渾身不自在。", "worldlyHigh": "管它課本不課本，房間順眼了我就痛快。", "moralLow": "整理是整理，好吃的我先收進自己抽屜裡。", "moralHigh": "順便把要還同學的講義也整理出來放好。"}}, {"name": "認真讀書", "learn": 4, "mood": -10, "female": ["今天狀態特別好，課本越讀越順，筆記一頁接一頁寫滿。", "抬起頭時窗外光線都變了，三花貓還在床上睡。"], "male": ["我把手機丟到床上，專心盯著課本，卡住的地方忽然通了。", "筆尖停不下來，這種感覺真不錯。"], "diff": {"temperLow": "難得讀得進去，我更不敢分心，怕狀態一下就跑掉。", "temperHigh": "來吧，再難的題目我也接得住！", "worldlyLow": "筆記標題要對齊，重點也要畫得漂漂亮亮。", "worldlyHigh": "坐沒坐相也沒關係，腦袋有在動就好。", "moralLow": "這次一定要考贏同桌，讓他刮目相看。", "moralHigh": "把解法整理清楚，明天分享給大家一起看。"}}, {"name": "讀到睡著", "learn": 1, "mood": -20, "female": ["眼皮越來越重，課本上的字開始模糊，我想再撐一下……", "醒來時臉頰壓著書頁，三花貓正坐在床上看我。"], "male": ["讀著讀著，窗外圓山飯店的燈變得好遠，頭一點一點往下掉。", "醒來脖子好痠，課本才讀到一半。"], "diff": {"temperLow": "再不讀完，明天會不會來不及啊……", "temperHigh": "沒事，瞇一下而已，我馬上就起來。", "worldlyLow": "趴在桌上睡，醒來臉上會有印子吧……", "worldlyHigh": "管他的，先睡再說，舒服最重要。", "moralLow": "反正大家應該也都沒讀完吧……", "moralHigh": "明天要早點起床，把進度補回來才行。"}}];
+function composeCopy(o){const b=o[heroGender]||o.female;return b[0]+diffSentence(o.diff)+b[1]}
+
+
+setTimeout(()=>{const b=document.createElement('button');b.textContent='測試調值';b.style.cssText='position:absolute;right:2%;top:13%;z-index:200';b.onclick=e=>{e.stopPropagation();openTestPanel()};document.getElementById('stage').appendChild(b)},600);
+function openTestPanel(){let d=document.getElementById('testpanel');if(d){d.remove();return}d=document.createElement('div');d.id='testpanel';d.style.cssText='position:absolute;left:4%;right:4%;top:12%;z-index:210;background:rgba(10,20,40,.96);border:2px solid #7fd4ff;border-radius:14px;padding:12px;color:#fff;max-height:76%;overflow:auto';
+const F=[['體質','physique'],['神魂','soul'],['神識','sense'],['靈力','mana'],['身法','agility'],['意志','will'],['性情','temper'],['處世','worldly'],['道德','moral'],['修養','cultivation'],['悟性','insight'],['學問','learning']];
+d.innerHTML='<b>測試調值</b> <button onclick="document.getElementById(\'testpanel\').remove()" style="float:right">✕</button>'+F.map(f=>'<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:44px">'+f[0]+'</span><input type="range" min="0" max="100" value="'+(attrs[f[1]]||0)+'" style="flex:1" oninput="attrs.'+f[1]+'=+this.value;this.nextElementSibling.textContent=this.value;renderStatus()"><b style="width:36px;text-align:right">'+(attrs[f[1]]||0)+'</b></div>').join('');
+document.getElementById('stage').appendChild(d)}
+
+setTimeout(()=>{const st=document.getElementById('stage');st.style.width='1080px';st.style.height='1920px';st.style.aspectRatio='auto';st.style.transformOrigin='top center';[...st.children].forEach(c=>c.style.zoom='2.4');const fit=()=>{const sc=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform='translateX(-50%) scale('+sc+')'};addEventListener('resize',fit);fit();setInterval(fit,800)},100);
+let chipsEvDone=false;setTimeout(()=>{const b=document.createElement('button');b.textContent='測試事件';b.style.cssText='position:absolute;right:2%;top:8%;z-index:200';b.onclick=e=>{e.stopPropagation();chipsEvDone=false;eventLocked=false;window.__afterDlg=null;dlgActive=false;chipsEvent()};document.getElementById('stage').appendChild(b)},500);
+function talkSeq(list,done){if(!list.length){if(done)done();return}const [t,n]=list[0];talk(t,n);window.__afterDlg=()=>talkSeq(list.slice(1),done)}
+function flushFloats(){window.__deferFloat=false;(window.__floatQ||[]).forEach(f=>floatStat(f[0],f[1]));window.__floatQ=[]}
+let __evBook=null;
+function chipsEvent(){if(chipsEvDone)return;chipsEvDone=true;eventLocked=true;window.__deferFloat=true;window.__floatQ=[];
+ const bro=PASSERS.find(x=>x.name==='龍霆');const aff=bro?bro.affinity:50;
+ const offer=aff>=61?'今晚的碗輪到我，你幫我洗，我保證教到你會，怎樣？':aff>=41?'今晚的碗輪到我。你幫我洗，我就教你，公平交易。':'今晚的碗你幫我洗，我才考慮教你。先說好，不二價。';
+ const diff=diffSentence({temperLow:'算了，我是不是真的很笨……',temperHigh:'我就不信算不出來，今天跟你拚了！',worldlyLow:'要不要去問哥哥……可是會被他笑吧。',worldlyHigh:'喂，哥！救命！這題我搞不定！',moralLow:'不然明天抄同學的就好……不行，會被發現。',moralHigh:'抄答案沒意義，我要自己弄懂才行。'});
+ const open=[['夜晚的房間，檯燈亮著。你盯著數學題目，草稿紙寫滿又劃掉，三花貓趴在床上。',''],['這題到底怎麼算……公式明明背了，代進去就是不對。','龍婧'],['再算一次。……啊，又跟剛才不一樣，到底哪一步錯了？','龍婧']];
+ if(diff)open.push([diff,'龍婧']);
+ open.push(['卡住了？我可以教你，不過有條件。','龍霆'],[offer,'龍霆']);
+ talkSeq(open,()=>{showEvent('',[
+  ['接受：哥哥教題，我洗碗',()=>{closeEvent();
+   talkSeq([['成交。先教，教不會我可不洗。','龍婧'],['看好，這題先把括號拆開，你剛才就是這一步錯了。','龍霆'],['然後把同類項移到同一邊。來，你自己算下一步給我看。','龍霆']],()=>{
+    showDice({mods:[{label:'學問',value:attrs.learning}],formula:'學問檢定：擲0~99加學問值',
+     ranges:[{min:-999,max:32,label:'<33',desc:'失敗'},{min:33,max:65,label:'33~65',desc:'成功'},{min:66,max:9999,label:'66以上',desc:'大成功'}],
+     onResolve:(roll,total)=>{
+      let seq;
+      if(total<33){setMood(mood-20);attrs.insight=Math.max(0,attrs.insight-1);floatStat('-20 心相',0);floatStat('-1 悟性',6);
+       const mouth=aff>=61?'唉，你這小笨蛋。算了，哥再講慢一點。':aff<=40?'就說你笨還不信。這程度，神仙都教不會。':'你這腦袋是裝飾用的嗎？剛教的馬上忘，笨死了。';
+       seq=[['移過去了，然後呢？……咦，怎麼又變成負的？','龍婧'],[mouth,'龍霆'],['你講那麼快誰聽得懂啊！再講一次，慢一點！','龍婧'],['好啦好啦，最後一次。看著，這裡要變號，懂了沒？','龍霆']]}
+      else if(total<=65){setMood(mood-10);attrs.learning=Math.min(100,attrs.learning+2);addAffinity(bro,1);floatStat('-10 心相',0);floatStat('+2 學問',6);floatStat('+1 龍霆友好',12);
+       seq=[['移過去、變號……算出來了！答案是這個對不對？','龍婧'],['對啦。看到沒，我一教就會，名師出高徒。','龍霆'],['明明是我自己算出來的，你少往自己臉上貼金。','龍婧'],['行行行，你最聰明。那碗記得洗乾淨，別留油。','龍霆']]}
+      else{setMood(mood-10);attrs.learning=Math.min(100,attrs.learning+3);attrs.insight=Math.min(100,attrs.insight+1);addAffinity(bro,1);floatStat('-10 心相',0);floatStat('+3 學問',6);floatStat('+1 龍霆友好',12);floatStat('+1 悟性',18);
+       seq=[['等一下，這樣移的話，後面三題也能用同一個方法！','龍婧'],['……你居然自己推到後面去了？我妹什麼時候變這麼聰明？','龍霆'],['哼，本來就很聰明，只是剛才卡住而已。','龍婧'],['好，服了你。碗還是要洗喔，交易就是交易。','龍霆']]}
+      seq.push(['聽好，今晚的碗盤全歸你，洗好放瀝水架。','龍霆'],['我回房間趕報告了，洗完不用跟我報告，媽會檢查。','龍霆']);
+      talkSeq(seq,()=>{advancePhase();const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';_im.src=WASH_IMG;_im.style.opacity='1';_ov.style.display='block';restShowing=true;eventLocked=false;hidePasser();
+       talk('廚房水槽前，你捲起袖子洗碗。洗好的碗盤，一個一個放上瀝水架。','');
+       window.__afterDlg=flushFloats});
+     }})})}],
+  ['不要，自己讀',()=>{closeEvent();window.__deferFloat=false;window.__floatQ=[];
+   const sad=aff>=61?'唉，被拒絕了。卡太久就敲我門，別硬撐。':aff<=40?'不領情就算了，之後別來求我。':'……好心被當驢肝肺。行，你慢慢卡，我洗我的碗。';
+   talkSeq([['不要，我自己讀就好，你的碗自己洗。','龍婧'],[sad,'龍霆'],['房間安靜下來，你重新拿起筆，回到書桌前。','']],()=>{eventLocked=false;hidePasser();readBook(__evBook||'國中課本')})}]
+ ])});}
+function readBook(b){const _wasNight=(pi===3);if(_wasNight&&curLoc==='家'&&!chipsEvDone){__evBook=b;chipsEvent();return}if(b==='般若波羅密心經'&&attrs.learning<10){talk('學問不足 10，還讀不懂《般若波羅密心經》。');return}if(b==='般若波羅密心經'&&(bookProg[b]||0)>=15||(bookProg[b]||0)>=50){talk('《'+b+'》已經讀完了。');return}
+ const o=pickW(READ_OUTCOMES);const _moodBefore=mood;
+ const line=composeCopy(o);
+ inkTransition('閱讀',()=>{
+  const _sp=['金庸小說','聊齋','肘後備急方','般若波羅密心經'].includes(b);const _b=(!_sp&&mood>=60&&o.learn>0)?1:0;if(!_sp)attrs.learning=Math.min(b==='國中課本'?30:100,attrs.learning+o.learn+_b);setMood(mood+o.mood);advancePhase();
+  const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';
+  _im.src=READ_IMGS[['normal','cleaning','serious','asleep'][READ_OUTCOMES.indexOf(o)]];_im.style.opacity='1';
+  _ov.style.display='block';restShowing=true;
+  if(!_sp&&o.learn)floatStat('+'+(o.learn+_b)+' 學問'+(_b?'（心相加成）':''),0);floatStat((o.mood>0?'+':'')+o.mood+' 心相',6);
+  if(b==='般若波羅密心經'&&o.name!=='讀到睡著'&&!o.name.includes('讀不下去')){
+   const th=[0,1,3,6,10,15];const before=bookProg[b]||0;bookProg[b]=Math.min(15,before+1);
+   const lvB=th.filter(t=>before>=t).length-1,lvA=th.filter(t=>bookProg[b]>=t).length-1;
+   floatStat('+1 經驗（心經 LV'+lvA+'）',12);
+   for(let lv=lvB+1;lv<=lvA;lv++){const t3=Math.floor(lv*3/5)-Math.floor((lv-1)*3/5);
+     if(t3){attrs.temper-=t3;attrs.cultivation=Math.min(100,attrs.cultivation+t3);floatStat('-'+t3+' 性情',18);floatStat('+'+t3+' 修養',24)}
+     if(lv===5){attrs.insight=Math.min(100,attrs.insight+1);skills['佛學']=(skills['佛學']||0)+1;floatStat('+1 悟性',27);floatStat('技能 佛學 LV'+skills['佛學'],30)}}}
+  const BOOKFX={'金庸小說':{attr:'worldly',label:'處世',amt:5,skill:'武學常識'},'聊齋':{attr:'temper',label:'性情',amt:-5,skill:'鬼神常識'},'肘後備急方':{attr:'insight',label:'悟性',amt:2,skill:'醫術',extra:[['physique','體質',3]]}};
+  if(BOOKFX[b]&&o.name!=='讀到睡著'&&!o.name.includes('讀不下去')){const fx=BOOKFX[b];const before=bookProg[b]||0;const gain=5+(_moodBefore>60?3:0)+(o.name==='認真讀書'?5:0);bookProg[b]=Math.min(50,before+gain);
+   const lvB=Math.floor(before/5),lvA=Math.floor(bookProg[b]/5);
+   floatStat('+'+gain+' 閱讀值（'+b+' LV'+lvA+'）',12);
+   for(let lv=lvB+1;lv<=lvA;lv++){const _g=Math.floor(lv*Math.abs(fx.amt)/10)-Math.floor((lv-1)*Math.abs(fx.amt)/10);if(_g){attrs[fx.attr]=Math.max(0,Math.min(100,attrs[fx.attr]+Math.sign(fx.amt)*_g))}if(lv%2===0){attrs.learning=Math.min(100,attrs.learning+1);
+     if(_g)floatStat((fx.amt>0?'+':'-')+_g+' '+fx.label,18);floatStat('+1 學問',24)}if(fx.extra)fx.extra.forEach(e=>{const _e=Math.floor(lv*e[2]/10)-Math.floor((lv-1)*e[2]/10);if(_e){attrs[e[0]]+=_e;floatStat('+'+_e+' '+e[1],27)}})}
+   if(before<50&&bookProg[b]>=50){skills[fx.skill]=(skills[fx.skill]||0)+1;floatStat('技能 '+fx.skill+' LV'+skills[fx.skill],30)}}
+  talk(line);
+ });
+}
+const TRAIN_OPTS=[{"name": "簡單伸展", "physique": 1, "agility": 1, "cultivation": -1, "mood": -10, "female": ["我在窗邊鋪開瑜珈墊，慢慢伸展手腳，窗外是圓山飯店。", "三花貓在墊子邊看我，身體鬆開了，心情也跟著慢下來。"], "male": ["我站在瑜珈墊上轉轉脖子、拉拉手臂，動作放得很慢。", "小啞鈴還躺在旁邊沒動，筋骨倒是先醒了。"], "diff": {"temperLow": "不敢太用力，怕一不小心就拉傷。", "temperHigh": "這點伸展太輕鬆了，下次挑戰難一點的。", "worldlyLow": "墊子要鋪正，動作也要做得規規矩矩。", "worldlyHigh": "隨便拉一拉就好，舒服最重要。", "moralLow": "伸展完，待會兒的點心我可要多吃一點。", "moralHigh": "身體顧好了，才有力氣幫家裡做事。"}}, {"name": "小試身手", "physique": 2, "agility": 1, "cultivation": -2, "mood": -10, "female": ["我跪在瑜珈墊上做伏地挺身，又拿起小啞鈴慢慢舉。", "額頭冒了一點汗，手臂痠痠的，但還撐得住。"], "male": ["我趴在瑜珈墊上做伏地挺身，旁邊放著小啞鈴。", "三花貓繞著墊子走，我咬著牙把動作做完。"], "diff": {"temperLow": "做到一半就想放棄，還是硬撐完了。", "temperHigh": "再來一組，我還沒到極限！", "worldlyLow": "姿勢不標準的話，做了也是白做。", "worldlyHigh": "動作醜一點沒關係，有動到就好。", "moralLow": "練完這次，明天體育課我要贏過同桌。", "moralHigh": "練好體力，之後搬東西也能幫上忙。"}}, {"name": "操到虛脫", "physique": 3, "agility": 2, "cultivation": -2, "mood": -20, "female": ["我把自己操到沒力，整個人癱在瑜珈墊上喘氣。", "小啞鈴滾到一邊，三花貓湊過來聞我的臉。"], "male": ["伏地挺身加啞鈴輪著來，做到手臂抖個不停。", "最後我直接躺平在墊子上，連手指都不想動。"], "diff": {"temperLow": "早知道就不要逞強了，現在好想哭。", "temperHigh": "累成這樣才叫鍛鍊，明天繼續！", "worldlyLow": "汗流成這樣，墊子等一下一定要擦乾淨。", "worldlyHigh": "管它形象不形象，先躺平再說。", "moralLow": "這麼拚，晚餐的雞腿應該歸我吧。", "moralHigh": "雖然累壞了，但答應自己的事有做到。"}}, {"name": "練到受傷", "physique": 1, "agility": 0, "cultivation": -2, "mood": -30, "female": ["舉啞鈴時腳步沒站穩，我扭到了腳踝，跌坐在瑜珈墊上。", "我抱著腳踝不敢動，三花貓被嚇得跳開。"], "male": ["做伏地挺身太急，手臂忽然一陣拉扯的痛。", "我坐在墊子邊揉著手臂，今天只能先停了。"], "diff": {"temperLow": "完了完了，會不會好幾天都不能動……", "temperHigh": "小傷而已，休息一下就沒事了。", "worldlyLow": "在房間裡跌成這樣，太丟臉了……", "worldlyHigh": "傷都傷了，先坐著休息再說。", "moralLow": "明天就說傷很重，家事應該能躲掉吧。", "moralHigh": "是我自己太急，怪不了別人。"}}];
+function openTrainPick(){
+ if(eventLocked)return;
+ const rows=TRAIN_OPTS.map((o,i)=>'<button class="prow" onclick="closePanel(\'bookPick\');train('+i+')"><div><b>'+o.name+'</b><span>體質 +'+o.physique+(o.agility?'・身法 +'+o.agility:'')+'・修養 '+o.cultivation+'・心相 '+o.mood+'</span></div></button>').join('');
+ $('booklist').innerHTML='<h2>鍛鍊</h2>'+rows;
+ $('bookPick').style.display='block';
+}
+function train(i){
+ const o=TRAIN_OPTS[i];
+ inkTransition('鍛鍊',()=>{
+  const _b=(mood>=60&&i<3)?1:0;attrs.physique+=o.physique+_b;attrs.agility+=o.agility;attrs.cultivation=Math.max(0,attrs.cultivation+o.cultivation);setMood(mood+o.mood);advancePhase();if(i===3)addStatus('拉傷');
+  const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';
+  _im.src=TRAIN_IMGS[['stretch','light','exhausted','injured'][i]];_im.style.opacity='1';
+  _ov.style.display='block';restShowing=true;
+  let d=0;floatStat('+'+(o.physique+_b)+' 體質'+(_b?'（心相加成）':''),d++*6);if(o.agility)floatStat('+'+o.agility+' 身法',d++*6);floatStat(o.cultivation+' 修養',d++*6);floatStat(o.mood+' 心相',d++*6);
+  talk(composeCopy(o));
+ });
+}
+
+const WORK_OPTS=[{"name": "順利", "money": 1000, "mood": -10, "worldly": 1, "aff": 0, "female": ["我在貨架間補飲料，收銀也沒出錯，賈霍在旁邊點頭。", "下班時他把薪水遞給我，說：「今天不錯。」"], "male": ["我搬完箱子又站收銀台，客人一個接一個，節奏剛剛好。", "賈霍拍拍我的肩：「小子，手腳挺俐落。」"], "diff": {"temperLow": "本來怕算錯錢，還好都順順的。", "temperHigh": "這點工作難不倒我，再忙也沒問題。", "worldlyLow": "對客人要客客氣氣，找錢也要雙手遞上。", "worldlyHigh": "跟客人聊兩句，氣氛輕鬆多了。", "moralLow": "薪水到手，先想想買什麼零食好。", "moralHigh": "把貨架排整齊，客人找東西也方便。"}}, {"name": "爆炸", "money": 0, "mood": -30, "worldly": -1, "aff": -1, "female": ["我搬箱子時沒抱穩，罐頭滾了一地，還差點絆倒客人。", "賈霍扶著額頭嘆氣：「妳先把這些撿起來。」"], "male": ["收銀時我找錯錢，又打翻了櫃台邊的糖果罐。", "賈霍趕來收拾，臉色不太好看。"], "diff": {"temperLow": "完了，賈霍會不會以後不用我了……", "temperHigh": "沒事沒事，我馬上收拾好！", "worldlyLow": "在客人面前出糗，臉都熱起來了。", "worldlyHigh": "笑一笑帶過，先把東西撿起來再說。", "moralLow": "希望賈霍沒發現是我弄的……", "moralHigh": "是我弄倒的，我自己收拾乾淨。"}}, {"name": "大順風", "money": 2000, "mood": -10, "worldly": 2, "aff": 0, "female": ["今天客人特別多，我補貨收銀忙個不停，貨架卻越補越整齊。", "賈霍笑得合不攏嘴，薪水給得特別大方。"], "male": ["我搬箱、補貨、收銀一氣呵成，賈霍在後面看得直點頭。", "下班時他塞給我一個厚厚的信封：「今天辛苦了。」"], "diff": {"temperLow": "忙成這樣居然沒出錯，我自己都驚訝。", "temperHigh": "客人再多我也接得住，儘管來！", "worldlyLow": "越忙越要穩，禮貌一點都不能少。", "worldlyHigh": "跟熟客打招呼，店裡熱鬧得像過年。", "moralLow": "賺這麼多，零用錢總算能藏私房了。", "moralHigh": "店裡生意好，替賈霍開心。"}}, {"name": "處理麻煩", "money": 1500, "mood": -10, "worldly": 3, "aff": 1, "female": ["有位客人為了找零大聲嚷嚷，我上前慢慢跟他核對明細。", "誤會解開後，賈霍小聲說：「剛才多虧妳了。」"], "male": ["冰櫃忽然開始漏水，我趕緊拿水桶接住，再把地板拖乾。", "賈霍看在眼裡，點頭說：「反應不錯。」"], "diff": {"temperLow": "心跳好快，還好我有把話說完。", "temperHigh": "這種場面我來處理，沒問題。", "worldlyLow": "先道歉再說明，禮數做足總沒錯。", "worldlyHigh": "三言兩語把事情說開，不用吵。", "moralLow": "幫了這麼大忙，獎金應該少不了吧。", "moralHigh": "能幫上忙就好，店裡和氣最重要。"}}];
+function workJob(){const o=pickW(WORK_OPTS);
+ inkTransition('打工',()=>{const _b=(mood>=60&&o.money)?o.money/2:0;money+=o.money+_b;attrs.worldly=Math.max(0,Math.min(100,attrs.worldly+o.worldly));jiahuoAff=Math.max(0,Math.min(100,jiahuoAff+o.aff));setMood(mood+o.mood);advancePhase();renderTop();
+  let d=0;if(o.money)floatStat('+'+(o.money+_b).toLocaleString()+' 金錢'+(_b?'（心相加成）':''),d++*6);floatStat((o.worldly>0?'+':'')+o.worldly+' 處世',d++*6);if(o.aff)floatStat((o.aff>0?'+':'')+o.aff+' 賈霍友好',d++*6);floatStat(o.mood+' 心相',d++*6);
+  const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';_im.src=WORK_IMGS[['smooth','mess','wind','trouble'][WORK_OPTS.indexOf(o)]];_im.style.opacity='1';_ov.style.display='block';restShowing=true;talk(composeCopy(o));});}
+
+let teacherAff=0,classAff=0;
+const CLASS_OPTS=[{"name": "認真聽課", "female": ["我坐在教室裡，眼睛盯著黑板，筆記一字不漏地抄。", "下課鐘響時，課本上已經畫滿了重點。"], "male": ["老師在講台上講解，我挺直背脊，專心跟著進度走。", "雖然有點累，但今天講的都聽懂了。"], "diff": {"temperLow": "不敢分心，怕一漏聽就跟不上。", "temperHigh": "這堂課我完全跟得上，沒問題。", "worldlyLow": "坐姿端正，筆記也要寫得整齊。", "worldlyHigh": "坐得隨意一點，腦袋有在聽就好。", "moralLow": "筆記抄好，之後還能跟同學換零食。", "moralHigh": "筆記整理好，明天借給請假的同學看。"}, "learning": 1, "mood": -10, "cultivation": 1, "temper": -1}, {"name": "大發問", "female": ["我舉起手，一口氣問了好幾個問題，老師都愣了一下。", "同學們轉頭看我，我把答案認真記下來。"], "male": ["老師話還沒說完，我就舉手追問，把全班逗笑了。", "老師笑著補充說明，我聽得更清楚了。"], "diff": {"temperLow": "舉手前心跳好快，還是問出口了。", "temperHigh": "不懂就問，沒什麼好怕的！", "worldlyLow": "發問前先想好措辭，不要失禮。", "worldlyHigh": "想到什麼就問什麼，痛快。", "moralLow": "問倒老師的話，大家一定很佩服我。", "moralHigh": "我問的也是大家想問的吧。"}, "learning": 2, "mood": -10, "cultivation": -1, "temper": 1}, {"name": "頓悟", "female": ["老師講到一半，我腦中忽然一亮，卡了很久的地方通了。", "我低頭看著課本，忍不住笑出來。"], "male": ["盯著黑板上的題目，我忽然想通了，筆尖停不下來。", "原來這麼簡單，我之前到底在卡什麼。"], "diff": {"temperLow": "真的通了嗎？我再確認一次好了。", "temperHigh": "果然，我就知道我能想通！", "worldlyLow": "先把思路寫整齊，免得又忘記。", "worldlyHigh": "想通了就好，筆記隨便記記。", "moralLow": "這招先藏著，考試時再用出來。", "moralHigh": "下課要把這個方法教給同學。"}, "learning": 2, "insight": 1, "mood": -10}, {"name": "上課睡著", "female": ["老師的聲音越來越遠，我的頭一點一點往下掉。", "被同學推醒時，老師正站在我桌邊看著我。"], "male": ["我趴在課本上睡著了，夢裡還在上課。", "醒來時口水沾濕了書頁，老師的臉色不太好。"], "diff": {"temperLow": "完了，老師會不會記我一筆……", "temperHigh": "瞇一下而已，我馬上就清醒了。", "worldlyLow": "在課堂上睡著，太失禮了……", "worldlyHigh": "睡都睡了，先伸個懶腰再說。", "moralLow": "就說昨晚讀書讀太晚好了。", "moralHigh": "對不起老師，我下次會注意。"}, "temper": 1, "teacher": -1}, {"name": "因為義氣被處罰", "female": ["同學被老師誤會沒交作業，我站起來替她說明。", "結果我被罰站走廊，她下課跑來塞給我一顆糖。"], "male": ["同學上課講話被抓，我說是我先找他說話的。", "我被罰抄課文，他拍著胸口說以後挺我。"], "diff": {"temperLow": "站起來的時候，我的腿都在抖。", "temperHigh": "朋友有難，站出來是應該的！", "worldlyLow": "說話要客氣，就算替人出頭也不能失禮。", "worldlyHigh": "管它處罰不處罰，義氣最重要。", "moralLow": "幫了這次，他以後可要還我人情。", "moralHigh": "看到同學被誤會，不能裝沒看見。"}, "cultivation": -2, "temper": 2, "teacher": -2, "classmate": 1}, {"name": "惡作劇被處罰", "female": ["我在同學椅子下放了會響的玩具，他一坐下全班都笑了。", "老師把我叫去走廊罰站，同學揉著耳朵瞪我。"], "male": ["我把粉筆灰抹在黑板擦上，老師一拿就揚起一陣灰。", "全班笑成一團，老師卻把我叫到講台邊罰站。"], "diff": {"temperLow": "被抓包了，我怎麼這麼倒楣……", "temperHigh": "惡作劇嘛，罰站也沒什麼大不了。", "worldlyLow": "早知道就不玩了，太丟臉了。", "worldlyHigh": "笑都笑過了，罰就罰吧。", "moralLow": "下次要做得更隱密一點才行。", "moralHigh": "好像有點過分，下次不玩了。"}, "cultivation": -2, "temper": 2, "teacher": -2, "classmate": -1}];
+function classAct(){let pool=CLASS_OPTS.slice(0,4);if(attrs.temper>=60)pool.push(CLASS_OPTS[4]);if(attrs.moral<=40)pool.push(CLASS_OPTS[5]);
+ const o=pickW(pool);
+ inkTransition('上課',()=>{let d=0;const F=(v,n)=>{if(v)floatStat((v>0?'+':'')+v+' '+n,d++*6)};
+  if(o.learning){const _b=mood>=60?1:0;attrs.learning+=o.learning+_b;F(o.learning+_b,'學問'+(_b?'（心相加成）':''))}if(o.insight){attrs.insight+=o.insight;F(o.insight,'悟性')}
+  if(o.cultivation){attrs.cultivation=Math.max(0,Math.min(100,attrs.cultivation+o.cultivation));F(o.cultivation,'修養')}
+  if(o.temper){attrs.temper=Math.max(0,Math.min(100,attrs.temper+o.temper));F(o.temper,'性情')}
+  if(o.teacher){teacherAff+=o.teacher;F(o.teacher,'老師友好')}if(o.classmate){classAff+=o.classmate;F(o.classmate,'同學友好')}
+  if(o.mood){setMood(mood+o.mood);F(o.mood,'心相')}advancePhase();const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';_im.src=CLASS_IMGS[['focus','ask','insight','sleep','loyal','prank'][CLASS_OPTS.indexOf(o)]];_im.style.opacity='1';_ov.style.display='block';restShowing=true;talk(composeCopy(o));});}
+
+const JOG_OPTS=[{"name": "普通", "female": ["清晨的公園還帶著霧氣，我穿著慢跑服沿石板步道慢慢跑。", "榕樹下晨光灑落，跑完一圈，身體微微發熱。"], "male": ["早晨的池塘邊很安靜，我繞著步道跑，呼吸慢慢穩下來。", "涼亭邊鳥叫聲不斷，跑完通體舒暢。"], "diff": {"temperLow": "怕跑太慢被人笑，還是跑完了。", "temperHigh": "這點距離輕輕鬆鬆，下次加長。", "worldlyLow": "跑步也要守規矩，不擋別人的路。", "worldlyHigh": "隨便跑跑就好，舒服最重要。", "moralLow": "跑完這圈，早餐可以多吃一點。", "moralHigh": "順手把步道邊的垃圾撿起來丟掉。"}, "agility": 1, "mood": -10, "temper": 1}, {"name": "長跑", "female": ["夜裡的公園亮著路燈，我沿著池塘邊一圈一圈跑下去。", "汗水浸濕了慢跑服，腳步卻越來越穩。"], "male": ["晚上的石板步道很安靜，只有我的腳步聲和蟲鳴。", "跑到涼亭邊停下時，腿痠得直打顫，心裡卻很踏實。"], "diff": {"temperLow": "夜路有點暗，還好我撐著跑完了。", "temperHigh": "再跑一圈也沒問題，我還沒到極限。", "worldlyLow": "夜跑也要靠邊，不驚擾散步的人。", "worldlyHigh": "夜風吹著跑，痛快得很。", "moralLow": "這麼拚，回家宵夜應該歸我。", "moralHigh": "跑完記得把水壺帶走，不留垃圾。"}, "agility": 1, "will": 1, "mood": -10, "temper": 1}, {"name": "跌倒", "female": ["黃昏的夕陽刺眼，我沒看清步道邊的石頭，絆倒在地。", "膝蓋擦傷了一片，我坐在涼亭邊揉著腿。"], "male": ["夕陽下我跑得太急，腳下一滑，整個人跌在石板步道上。", "手掌擦破了皮，我吹了吹，慢慢站起來。"], "diff": {"temperLow": "好痛……下次不敢跑這麼快了。", "temperHigh": "小擦傷而已，站起來繼續。", "worldlyLow": "在大家面前跌倒，臉都熱了。", "worldlyHigh": "跌都跌了，笑一笑站起來。", "moralLow": "回家就說傷很重，家事能躲就躲。", "moralHigh": "是我自己不小心，怪不了別人。"}, "agility": -1, "mood": -30, "temper": -2}, {"name": "淋漓盡致", "female": ["中午的大太陽曬得步道發燙，我咬著牙繞池塘跑。", "汗水滴在石板上，慢跑服全濕透了，卻跑得好痛快。"], "male": ["正午的公園沒什麼人，我在榕樹和涼亭間來回衝刺。", "停下來時大口喘氣，全身像被水淋過一樣。"], "diff": {"temperLow": "熱成這樣還跑完，我都佩服自己。", "temperHigh": "太陽越大我越有勁，儘管曬！", "worldlyLow": "汗流成這樣，回家一定要先洗澡。", "worldlyHigh": "管它形象，痛快跑完最重要。", "moralLow": "這麼拚，冰飲料我要喝最大杯的。", "moralHigh": "跑完把水喝光，不浪費一滴。"}, "agility": 2, "will": 1, "mood": -10, "temper": 1}];
+
+const SPORT_OPTS=[{"name": "打網球", "fx": {"physique": 1, "will": 1, "temper": 1, "cultivation": -1, "mood": -10, "bonus": {"physique": 1}}, "female": ["課後我換上運動服，在球場上揮拍接球，汗水甩了一地。", "一顆好球擦過球網落地，同學在旁邊歡呼。"], "male": ["我握著網球拍在底線來回跑動，追著每一顆球。", "最後一記殺球得分，我累得撐著膝蓋喘氣。"], "diff": {"temperLow": "怕接不到球，還好有跟上節奏。", "temperHigh": "再來一局，我還沒打過癮！", "worldlyLow": "比賽也要有禮貌，先跟對手點頭。", "worldlyHigh": "打球就是要痛快，輸贏其次。", "moralLow": "贏了這局，飲料就讓同學請。", "moralHigh": "打完幫忙把散落的球撿回籃子。"}}, {"name": "空手道", "fx": {"physique": 2, "temper": 2, "insight": -1, "mood": -10, "bonus": {"physique": 1}}, "female": ["我穿著運動服站在操場邊，跟著同學一招一式練習。", "出拳、踢腿、收勢，動作慢慢變得俐落。"], "male": ["課後的空手道練習，我對著空氣出拳，喊聲響徹操場。", "汗水浸濕了運動服，手腳卻越來越有力。"], "diff": {"temperLow": "動作怕做錯，一直偷看旁邊同學。", "temperHigh": "再練一組，我還能更俐落！", "worldlyLow": "練習前先行禮，規矩不能少。", "worldlyHigh": "喊出聲來，氣勢就出來了。", "moralLow": "練好這招，讓同學刮目相看。", "moralHigh": "練武是為了強身，不是欺負人。"}}, {"name": "天台聚會", "fx": {"temper": 1, "mood": 30}, "female": ["課後我們溜上天台，靠著欄杆看夕陽，聊著今天的糗事。", "風吹亂了頭髮，笑聲飄得很遠很遠。"], "male": ["天台上，同學們圍坐一圈分享零食，操場在腳下變得好小。", "夕陽把影子拉得長長的，誰都不想先回家。"], "diff": {"temperLow": "人多的地方我有點緊張，還是來了。", "temperHigh": "跟大家在一起，什麼煩惱都沒了！", "worldlyLow": "天台風大，說話也要輕聲細語。", "worldlyHigh": "躺在天台看雲，舒服得不想動。", "moralLow": "零食我先多拿一點，晚了就沒了。", "moralHigh": "把零食分給大家，一起吃才香。"}}, {"name": "被棒球擊中", "fx": {"physique": -1, "mood": -30, "status": "外傷"}, "female": ["我路過操場邊，一顆飛來的棒球擦過我的肩膀。", "我揉著肩膀蹲下，同學們趕緊跑過來道歉。"], "male": ["棒球從球場飛出來，正好砸中我的手臂。", "手臂紅了一塊，我甩甩手，說沒事沒事。"], "diff": {"temperLow": "好痛……下次不敢走這邊了。", "temperHigh": "小擦傷而已，不用大驚小怪。", "worldlyLow": "在大家面前被砸中，太丟臉了。", "worldlyHigh": "笑一笑就好，球還給他們。", "moralLow": "這下可以名正言順偷懶休息了。", "moralHigh": "他們不是故意的，我不怪他們。"}}];
+const CHESS_OPTS=[{"name": "普通對弈", "fx": {"cultivation": 1, "will": 1, "mood": -10, "bonus": {"cultivation": 1}}, "female": ["我坐在棋藝教室裡，指尖捏著黑子，盯著棋盤慢慢思考。", "落子聲清脆，一盤棋下得不疾不徐。"], "male": ["制服袖口捲起，我和同學隔著棋盤對弈，教室很安靜。", "你來我往之間，棋局慢慢成形。"], "diff": {"temperLow": "每一步都怕下錯，想了好久。", "temperHigh": "這盤棋，我有信心下好。", "worldlyLow": "落子前先行禮，棋品很重要。", "worldlyHigh": "下棋隨心就好，不必太拘謹。", "moralLow": "贏了這盤，零食就歸我了。", "moralHigh": "下完棋，幫忙把棋子收好。"}}, {"name": "順風順水", "fx": {"cultivation": 2, "mood": -10, "bonus": {"cultivation": 1}}, "female": ["今天棋感特別好，我落子又快又準，對手眉頭越皺越緊。", "終盤數子時，我忍不住笑出來。"], "male": ["棋盤上黑子連成一片，我的布局一步步收緊。", "對手投子認輸，我長長舒了一口氣。"], "diff": {"temperLow": "贏得這麼順，我都不敢相信。", "temperHigh": "果然，我的棋藝進步了！", "worldlyLow": "贏棋也要謙虛，不驕不躁。", "worldlyHigh": "贏得痛快，忍不住哼起歌來。", "moralLow": "這下同學要對我刮目相看了。", "moralHigh": "贏了也跟對手復盤，互相學習。"}}, {"name": "如火如荼", "fx": {"cultivation": 3, "insight": 1, "mood": -10, "bonus": {"cultivation": 1}}, "female": ["棋局膠著，我和對手在棋盤一角反覆爭奪，誰也不讓誰。", "落子聲越來越急，圍觀的同學都屏住呼吸。"], "male": ["黑白子在棋盤中央絞殺，我的額頭冒出汗來。", "這盤棋還沒下完，心跳卻越來越快。"], "diff": {"temperLow": "局面好緊張，我的手都在抖。", "temperHigh": "這種激戰正合我意，來吧！", "worldlyLow": "越是膠著，越要保持冷靜禮貌。", "worldlyHigh": "下得痛快，輸贏都值得。", "moralLow": "只要贏下這盤，面子就保住了。", "moralHigh": "好對手難得，下完要好好道謝。"}}, {"name": "連敗", "fx": {"cultivation": -1, "temper": 1, "mood": -40}, "female": ["連輸了幾盤，我盯著棋盤上的殘局，心情有點低落。", "我把棋子一顆顆收回棋盒，明天再來挑戰。"], "male": ["對手又贏了，我靠在椅背上，長長嘆了一口氣。", "輸歸輸，我把敗局記下來，回去慢慢研究。"], "diff": {"temperLow": "我是不是根本不適合下棋……", "temperHigh": "輸幾盤算什麼，下次贏回來！", "worldlyLow": "輸棋也要有風度，向對手道謝。", "worldlyHigh": "輸了就輸了，笑一笑再來一盤。", "moralLow": "下次找弱一點的對手好了。", "moralHigh": "輸棋學到的，比贏棋還多。"}}];
+function afterSchool(kind){const opts=kind==='運動'?SPORT_OPTS:CHESS_OPTS;const o=pickW(opts);const idx=opts.indexOf(o);
+ inkTransition(kind,()=>{let d=0;const F=(v,n)=>{if(v)floatStat((v>0?'+':'')+v+' '+n,d++*6)};const names={physique:'體質',will:'意志',temper:'性情',cultivation:'修養',insight:'悟性'};
+  for(const k in o.fx){if(k==='mood'||k==='bonus'||k==='status')continue;let v=o.fx[k];if(mood>=60&&o.fx.bonus&&o.fx.bonus[k])v+=o.fx.bonus[k];attrs[k]=Math.max(0,Math.min(100,(attrs[k]||0)+v));F(v,names[k])}
+  setMood(mood+o.fx.mood);F(o.fx.mood,'心相');advancePhase();if(o.fx.status)addStatus(o.fx.status);
+  const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';_im.src=(kind==='運動'?SPORT_IMGS[['tennis','karate','rooftop','baseball'][idx]]:CHESS_IMGS[['normal','smooth','fierce','losing'][idx]]);_im.style.opacity='1';_ov.style.display='block';restShowing=true;talk(composeCopy(o));});}
+function jogAct(){const o=pickW(JOG_OPTS);const idx=JOG_OPTS.indexOf(o);
+ inkTransition('慢跑',()=>{let d=0;const F=(v,n)=>{if(v)floatStat((v>0?'+':'')+v+' '+n,d++*6)};
+  const ba=(mood>=60&&o.agility>0)?1:0;attrs.agility=Math.max(0,attrs.agility+o.agility+ba);F(o.agility+ba,'身法'+(ba?'（心相加成）':''));
+  if(o.will){const bw=(mood>=60&&idx===3)?1:0;attrs.will=(attrs.will||0)+o.will+bw;F(o.will+bw,'意志'+(bw?'（心相加成）':''))}
+  if(o.temper){attrs.temper=Math.max(0,Math.min(100,attrs.temper+o.temper));F(o.temper,'性情')}
+  setMood(mood+o.mood);F(o.mood,'心相');advancePhase();const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';_im.src=JOG_IMGS[['normal','long','fall','allout'][idx]];_im.style.opacity='1';_ov.style.display='block';restShowing=true;talk(composeCopy(o));});}
+
+const STROLL_OPTS=[{"name": "普通", "female": ["中午的公園很安靜，我沿石板步道慢慢走，躲進榕樹的樹蔭裡。", "池塘邊吹來一陣風，心情平平穩穩的。"], "male": ["正午陽光落在步道上，我繞著池塘散步，腳步放得很慢。", "在涼亭坐了一會兒，腦袋放空，什麼都不想。"], "diff": {"temperLow": "一個人散步，也沒那麼可怕。", "temperHigh": "走完這圈，下午繼續加油。", "worldlyLow": "走路靠邊，不擋別人的路。", "worldlyHigh": "隨便走走就好，自在最重要。", "moralLow": "散步完，冰飲料我要喝大杯的。", "moralHigh": "順手把涼亭邊的垃圾丟進桶裡。"}, "mood": 20, "bmood": 10}, {"name": "順利", "female": ["清晨的晨光灑在池塘上，我沿著步道走，空氣清清涼涼。", "榕樹下鳥叫聲不斷，心情像被洗過一樣清爽。"], "male": ["早晨的公園霧氣未散，我繞著涼亭散步，呼吸都變順了。", "走完一圈，昨天的煩惱好像都淡了。"], "diff": {"temperLow": "早起散步，好像也沒那麼難。", "temperHigh": "今天狀態真好，做什麼都會順！", "worldlyLow": "跟晨運的長輩點頭打招呼。", "worldlyHigh": "大口呼吸早晨的空氣，痛快。", "moralLow": "心情這麼好，早餐要吃豐盛一點。", "moralHigh": "把步道邊被風吹倒的告示牌扶正。"}, "mood": 40, "bmood": 20, "cultivation": 1}, {"name": "不順", "female": ["夜裡路燈昏暗，我沒看清步道邊的水坑，一腳踩了進去。", "鞋子全濕了，我坐在涼亭邊把水倒出來。"], "male": ["晚上的池塘邊蚊子好多，我邊走邊揮手，鞋帶還鬆了。", "蹲在榕樹下綁鞋帶時，又被叮了好幾包。"], "diff": {"temperLow": "早知道就不晚上出來散步了……", "temperHigh": "小倒楣而已，沒什麼大不了。", "worldlyLow": "鞋子濕成這樣，走路都不好意思。", "worldlyHigh": "踩到水坑就踩到，笑一笑就好。", "moralLow": "都是這條步道不好，害我倒楣。", "moralHigh": "還好只是我踩到，提醒後面的人小心。"}, "mood": -10, "worldly": -1}, {"name": "特殊", "female": ["黃昏時，一位老奶奶的購物袋破了，橘子滾了一地。", "我幫她一顆顆撿回來，她笑著塞給我一顆橘子。"], "male": ["夕陽下，小朋友的風箏卡在榕樹枝上，急得快哭了。", "我踩著涼亭邊的石頭把風箏取下，他破涕為笑。"], "diff": {"temperLow": "本來不敢上前，還好我有幫忙。", "temperHigh": "看到有人需要幫忙，當然要出手！", "worldlyLow": "幫忙也要客客氣氣，不嚇到人家。", "worldlyHigh": "順手幫個忙而已，不用道謝啦。", "moralLow": "幫了忙，今天運氣應該不錯。", "moralHigh": "能幫上忙，比自己開心還開心。"}, "mood": 40, "bmood": 10, "moral": 1, "bmoral": 1}];
+function strollAct(){const o=pickW(STROLL_OPTS);
+ inkTransition('散步',()=>{let d=0;const F=(v,n)=>{if(v)floatStat((v>0?'+':'')+v+' '+n,d++*6)};
+  const bm=(mood>=60&&o.bmood)?o.bmood:0;setMood(mood+o.mood+bm);F(o.mood+bm,'心相'+(bm?'（心相加成）':''));
+  if(o.cultivation){attrs.cultivation=Math.min(100,attrs.cultivation+1);F(1,'修養')}
+  if(o.worldly){attrs.worldly=Math.max(0,attrs.worldly-1);F(-1,'處世')}
+  if(o.moral){const b=(mood>=60&&o.bmoral)?1:0;attrs.moral=Math.min(100,attrs.moral+1+b);F(1+b,'道德'+(b?'（心相加成）':''))}
+  advancePhase();const _ov=$('restEvent'),_im=$('restImg');$('restVideo').style.display='none';_im.src=STROLL_IMGS[['normal','smooth','bad','special'][STROLL_OPTS.indexOf(o)]];_im.style.opacity='1';_ov.style.display='block';restShowing=true;talk(composeCopy(o));});}
+
+function libraryAct(){const n=$('npc');if(!window.__npcOrig)window.__npcOrig=n.src;n.src=LIBRARIAN;n.style.display='block';const h=$('hero');h.style.transition='margin-left .5s ease';h.style.marginLeft='24%';n.style.height='80%';window.__afterDlg=openLibrary;talk('想借什麼書呢？慢慢挑，不急。','圖書館管理員')}
+function openLibrary(){const books=['金庸小說','聊齋','肘後備急方'];
+ $('libitems').innerHTML=books.map(b=>{const bd=borrowDay[b];const left=bd!=null?Math.max(0,90-(day-bd)):null;
+  return '<div class="shoprow">'+(BOOKIMGS[b]?'<img src="'+BOOKIMGS[b]+'" style="width:64px;height:64px;margin-right:8px">':'')+'<span style="flex:1">《'+b+'》'+((bookProg[b]||0)>=50?'【已讀完】':'')+'<br><small>'+(bag[b]?('已借閱・剩 '+(left>0?Math.ceil(left/30)+' 個月':'已逾期')):'可借閱・借期三個月')+'</small></span><button onclick="borrowBook(\''+b+'\')">'+(bag[b]?'歸還':'借閱')+'</button></div>'}).join('')
+  +(day<libBanUntil?'<div class="note">逾期未還，停借中，還書後半年內不能借書。</div>':'');
+ $('library').style.display='block'}
+function borrowBook(b){if(bag[b]){const overdue=day-borrowDay[b]>90;delete bag[b];delete borrowDay[b];
+   if(overdue){libBanUntil=day+180;talk('《'+b+'》逾期了。照規定，還書後半年內不能借書喔。','圖書館管理員')}
+   else talk('《'+b+'》歸還了，謝謝你愛惜書本。','圖書館管理員')}
+  else if(Object.keys(borrowDay).length>=1){talk('一次只能借一本，先把手邊那本還了再借吧。','圖書館管理員')}
+  else if(day<libBanUntil){talk('你還在停借期間，不能借書喔。','圖書館管理員')}
+  else{bag[b]=1;borrowDay[b]=day;libAff++;advancePhase();talk('《'+b+'》借好了，借期三個月。','圖書館管理員')}openLibrary()}
+
+function moveLoc(p){
+ if(eventLocked)return;$('mapov').style.display='none';$('zone').style.visibility='';
+ if(p===curLoc){talk('已經在'+p+'了。');return}
+ const H=$('hero');
+ H.style.transition='left .5s ease-in';H.style.left='-30%';
+ const F=document.createElement('div');
+ F.style.cssText='position:absolute;inset:0;background:#000;opacity:0;transition:opacity .5s;z-index:60;pointer-events:none';
+ $('stage').appendChild(F);requestAnimationFrame(()=>{F.style.opacity='1'});
+ setTimeout(function(){
+  curLoc=p;updateRoom();setMood(mood);
+  if(window.__npcOrig)$('npc').src=window.__npcOrig;$('npc').style.display=p==='巷口商店'?'block':'none';
+  hidePasser();spawnPasser();setActions();
+  $('actions').style.display='flex';$('chat').style.display='none';dlgActive=false;
+  H.style.transition='none';H.style.left='110%';F.style.opacity='0';
+  requestAnimationFrame(function(){H.style.transition='left .6s ease-out';H.style.left=p==='巷口商店'?'74%':'50%'});
+  setTimeout(()=>F.remove(),700);
+  talk(p==='學校'&&pi===3?'學校已經關閉了，校門上了鎖。':'來到'+p+'。');
+  if(p==='巷口商店')jiahuoTalk();
+  if(p==='公園')maybeWalletEvent();
+ },550);
+}
+function jiahuoTalk(){
+ const lines=jiahuoAff>=60?['哎呀龍婧來啦！今天想喝什麼，大叔請你一瓶！','自家人不用客氣，後面有新到的零食，拿去吃。']
+  :jiahuoAff>=30?['龍婧啊，今天也來幫忙？先喝口水休息一下。','最近功課怎麼樣？會考快到了，加油啊。']
+  :jiahuoAff>=10?['喔，龍婧來了。今天要買什麼？','飲料在冰箱，慢慢挑。']
+  :['歡迎光臨……喔，是龍婧啊。','要買東西自己拿，櫃檯結帳。'];
+ talk(lines[Math.floor(Math.random()*lines.length)],'賈霍');
+ jiahuoAff=Math.min(100,jiahuoAff+2);
+}
+function closePanel(id){const _was=$(id).style.display!=='none';$(id).style.display='none';if(id==='shop'&&_was)advancePhase();if(id==='library'){$('npc').style.display='none';$('hero').style.marginLeft='0'}}
+function openShop(mode){if(eventLocked)return;if(mode)shopMode=mode;
+ const tab=(m,label)=>'<button class="shoptab'+(shopMode===m?' sel':'')+'" onclick="openShop(\''+m+'\')">'+label+'</button>';
+ let h='<div style="display:flex;gap:10px;margin:10px 0">'+tab('buy','買')+tab('sell','賣')+'</div>';
+ h+=shopList.map((it,i)=>{const own=bag[it[0]]||0;const price=shopMode==='buy'?it[1]:Math.floor(it[1]/2);const stock=(it[0]==='防狼噴霧'||it[0]==='防狼警報')?Math.max(0,1-own):Math.max(0,5-(shopBoughtKey===Math.floor((day-1)/10)?shopBought[it[0]]||0:0));
+  return '<div class="shoprow"><img src="'+(BOOKIMGS[it[0]]||DATA.shopIcons[i])+'"><span style="flex:1">'+it[0]+'<br><small>持有 '+own+'・庫存 '+stock+'・'+price+' 元</small></span><button class="'+(shopMode==='buy'&&(((it[0]==='防狼噴霧'||it[0]==='防狼警報')&&own>=1)||((it[0]==='白藥水'||it[0]==='肌肉鬆弛劑')&&(shopBoughtKey===Math.floor((day-1)/10)?shopBought[it[0]]||0:0)>=5))?'soldout':'')+'" onclick="'+(shopMode==='buy'?'buy':'sell')+'('+i+')">'+(shopMode==='buy'?(((it[0]==='防狼噴霧'||it[0]==='防狼警報')&&own>=1)||((it[0]==='白藥水'||it[0]==='肌肉鬆弛劑')&&(shopBoughtKey===Math.floor((day-1)/10)?shopBought[it[0]]||0:0)>=5)?'無庫存':'購買'):'賣出')+'</button></div>'}).join('');
+ $('shopitems').innerHTML=h;$('shop').style.display='block'}
+const COIN_SFX='__ASSET191__';
+function sfxCoins(){try{const a=new Audio(COIN_SFX);a.volume=0.9;a.play()}catch(e){}}
+function buy(i){const it=shopList[i];const _k=Math.floor((day-1)/10);if(shopBoughtKey!==_k){shopBoughtKey=_k;shopBought={}}if((it[0]==='白藥水'||it[0]==='肌肉鬆弛劑')&&(shopBought[it[0]]||0)>=5)return;if((it[0]==='防狼噴霧'||it[0]==='防狼警報')&&(bag[it[0]]||0)>=1){talk('這個已經有了。');return}if(money<it[1]){talk('錢不夠了……');return}
+ money-=it[1];sfxCoins();bag[it[0]]=(bag[it[0]]||0)+1;shopBought[it[0]]=(shopBought[it[0]]||0)+1;renderTop();openShop();talk(it[0]+'，謝謝惠顧！','賈霍')}
+function sell(i){const it=shopList[i];if(!(bag[it[0]]>0)){talk('沒有這個可以賣……');return}
+ bag[it[0]]--;money+=Math.floor(it[1]/2);renderTop();openShop();talk(it[0]+'，收下了。','賈霍')}
+let invTab='書籍';const ITEMDESC={'國中課本':'國中課本，閱讀可提升學問（上限30）。','般若波羅密心經':'五級經驗書，需學問10。','金庸小說':'圖書館借閱，閱讀值書。','聊齋':'圖書館借閱，閱讀值書。','肘後備急方':'圖書館借閱，閱讀值書。','國中制服':'國中制服（測試裝備）。','白藥水':'白藥水（測試消耗品）。','傳承玉珮':'傳承玉珮，功能未知。'};
+function itemCat(k){return BOOKS.includes(k)?'書籍':(k==='國中制服'||k==='防狼噴霧')?'裝備':k==='防狼警報'?'特殊道具':k==='傳承玉珮'?'特殊道具':'消耗品'}
+const MEDCOPY={"白藥水": {"hurt": {"female": ["白藥水倒在傷口上，涼涼的，有點刺。", "刺完之後舒服多了，應該很快就好。"], "male": ["藥水淋下去，傷口一陣清涼。", "不那麼痛了，這瓶還滿有效的。"], "diff": {"temperLow": "剛剛還怕會很痛，結果還好。", "temperHigh": "這點刺痛，眼睛都不用眨。", "worldlyLow": "慢慢擦，別又弄痛自己。", "worldlyHigh": "好了，擦完藥又滿血了！", "moralLow": "藥錢好貴，下次受傷要找人賠。", "moralHigh": "謝謝藥水，也謝謝提醒我擦藥的人。"}}, "nohurt": {"female": ["沒傷口也倒了白藥水，皮膚涼涼的。", "……我到底在幹嘛，浪費一瓶。"], "male": ["白藥水倒在完好的手臂上，一片清涼。", "沒傷擦什麼藥，腦袋進水了。"], "diff": {"temperLow": "萬一等下受傷怎麼辦，先擦先贏？", "temperHigh": "預防勝於治療，懂不懂。", "worldlyLow": "下次用之前，先想清楚再說。", "worldlyHigh": "涼涼的還不錯，當保養品用了！", "moralLow": "反正不是我出錢買的，不心疼。", "moralHigh": "浪費藥不好，下次留給需要的人。"}}}, "肌肉鬆弛劑": {"hurt": {"female": ["配水吞下肌肉鬆弛劑，藥味有點苦。", "腳踝慢慢鬆開了，沒那麼緊繃。"], "male": ["藥丸配水吞下去，喉嚨苦苦的。", "腳踝的緊繃感退了，舒服多了。"], "diff": {"temperLow": "之前一直怕腳好不了，總算安心一點。", "temperHigh": "吞顆藥而已，小事一樁。", "worldlyLow": "吃完藥就乖乖休息，別亂跑。", "worldlyHigh": "鬆開了！明天又可以活蹦亂跳！", "moralLow": "藥好苦，害我受傷的人要負責。", "moralHigh": "謝謝這顆藥，也謝謝叫我休息的人。"}}, "nohurt": {"female": ["沒拉傷也吞了肌肉鬆弛劑，滿嘴苦味。", "全身軟軟的……我吃這個幹嘛？"], "male": ["藥丸吞下去，才想起腳根本沒事。", "整個人懶洋洋的，浪費一顆藥。"], "diff": {"temperLow": "萬一等下扭到，先吃先預防？", "temperHigh": "沒事吃顆藥，身體更放鬆。", "worldlyLow": "下次吃藥前，先確認有沒有傷。", "worldlyHigh": "軟綿綿的，正好躺平休息！", "moralLow": "反正是免費拿的，吃了不虧。", "moralHigh": "沒傷亂吃藥不好，下次不這樣了。"}}}};
+function useItem(k){if(!(bag[k]>0))return;bag[k]--;let _hurt=false;if(k==='白藥水'){attrs.temper=Math.max(0,attrs.temper-1);floatStat('-1 性情');const x=statusFx.find(y=>y.n==='外傷');_hurt=!!x;if(x){x.left-=4;if(x.left<=0)statusFx=statusFx.filter(y=>y!==x);renderStatusFx()}}else if(k==='肌肉鬆弛劑'){attrs.worldly=Math.max(0,attrs.worldly-1);floatStat('-1 處世');const x=statusFx.find(y=>y.n==='拉傷');_hurt=!!x;if(x){x.left-=4;if(x.left<=0)statusFx=statusFx.filter(y=>y!==x);renderStatusFx()}}document.getElementById('invPanel').style.display='none';window.__afterDlg=()=>showBag();const _m=MEDCOPY[k];talk(_m?composeCopy(_m[_hurt?'hurt':'nohurt']):'使用了'+k+'。')}
+function closeDetail(){document.getElementById('invDetail').style.display='none'}
+function itemDetail(k){let p=document.getElementById('invDetail');if(!p){p=document.createElement('div');p.id='invDetail';p.className='panel';p.style.zIndex=120;p.style.backgroundImage='url('+INV.frame+')';p.style.backgroundSize='100% 100%';p.style.padding='36px 30px';document.getElementById('stage').appendChild(p)}p.style.display='block';p.innerHTML='<h2>'+k+' <span class="x" onclick="closeDetail()">✕</span></h2>'+(BOOKIMGS[k]?'<img src="'+BOOKIMGS[k]+'" style="width:160px;height:160px;object-fit:contain;display:block;margin:24px auto">':'')+'<p>'+(ITEMDESC[k]||'')+'</p><p>'+(ITEMDETAIL[k]||'尚無詳述。')+'</p>'}
+const ITEMDETAIL={'傳承玉珮':'微光流轉的玉珮，來歷不明，功能未知。','般若波羅密心經':'五級經驗書，需學問10，讀完悟性+1、佛學+1、性情-3、修養+3。'};
+let statusFx=[{n:'拉傷',left:1},{n:'外傷',left:1}];setTimeout(renderStatusFx,100);function addStatus(n){let dur=n==='拉傷'?8:12;statusFx=statusFx.filter(x=>x.n!==n);statusFx.push({n,left:dur,fresh:1});renderStatusFx()}function renderStatusFx(){let d=document.getElementById('statusFx');if(!d){d=document.createElement('div');d.id='statusFx';d.style.cssText='position:absolute;left:2%;top:14%;display:flex;flex-direction:column;gap:6px;z-index:90';document.getElementById('stage').appendChild(d)}d.innerHTML=statusFx.map(x=>'<div style="position:relative;width:44px;height:44px"><img src="'+BOOKIMGS[x.n]+'" title="'+x.n+'" style="width:44px;height:44px"><span style="position:absolute;right:0;bottom:0;background:#000a;color:#fff;font-size:11px;padding:0 3px;border-radius:4px">'+x.left+'</span></div>').join('')}function tickStatus(){statusFx.forEach(x=>x.left--);statusFx=statusFx.filter(x=>x.left>0);renderStatusFx()}
+function showBag(){let p=document.getElementById('invPanel');if(!p){p=document.createElement('div');p.id='invPanel';p.className='panel';p.style.backgroundImage='url('+INV.frame+')';p.style.backgroundSize='100% 100%';p.style.padding='36px 30px';document.getElementById('stage').appendChild(p)}
+ const tabs=['裝備','消耗品','書籍','特殊道具'];
+ const items=Object.keys(bag).filter(k=>bag[k]>0&&itemCat(k)===invTab);
+ p.innerHTML='<h2 style="margin-bottom:16px">物品欄 <span class="x" onclick="document.getElementById(\'invPanel\').style.display=\'none\'">✕</span></h2><div style="display:flex;gap:6px">'+tabs.map(t=>'<button onclick="invTab=\''+t+'\';showBag()" style="flex:1;padding:8px;border-radius:10px;border:1px solid #6fd3ff;background:'+(t===invTab?'#1c5f8a':'#0a2440')+';color:#ffe9b0">'+t+'</button>').join('')+'</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+(items.length?items.map(k=>'<div title="'+(ITEMDESC[k]||k)+'" style="padding:8px 12px;display:flex;align-items:center;gap:12px;background:rgba(10,36,64,.8);border:1px solid #6fd3ff;border-radius:12px">'+(BOOKIMGS[k]?'<img src="'+BOOKIMGS[k]+'" style="width:48px;height:48px;object-fit:contain">':'')+'<b style="flex:1">'+k+'</b><span>×'+bag[k]+'</span>'+(invTab==='消耗品'?'<button onclick="useItem(\''+k+'\')" style="background:none;border:none;padding:0"><img src="'+INVB.use+'" style="height:32px;width:64px;object-fit:fill"></button>':invTab==='裝備'?'<button onclick="talk(\'裝備了'+k+'。\')" style="background:none;border:none;padding:0"><img src="'+INVB.equip+'" style="height:32px;width:64px;object-fit:fill"></button>':'')+'<button onclick="itemDetail(\''+k+'\')" style="background:none;border:none;padding:0"><img src="'+INVB.detail+'" style="height:32px;width:64px;object-fit:fill"></button></div>').join(''):'<div>尚無</div>')+'</div>';
+ p.style.display='block'}
+// ===== 路人甲乙丙丁 =====
+const PASSERS=[
+ {id:'jia',heightCm:170,name:'路人甲',tag:'路人',affinity:0,lines:['今天天氣不錯，適合散步。','你也是這附近的學生嗎？','最近巷口那家商店生意很好呢。'],loc:{'家':'路過你家門口，借過一下。','學校':'放學路上總是這麼熱鬧。','巷口商店':'這家店的茶葉蛋很好吃。','公園':'公園的空氣就是好。','補習班':'補習班門口好多家長在等。'}},
+ {id:'yi',heightCm:163,name:'路人乙',tag:'路人',affinity:0,lines:['哎呀，差點撞到你，不好意思。','聽說最近晚上有人看到奇怪的光……','年輕人，要好好讀書啊。'],loc:{'家':'這條巷子我每天都走。','學校':'你們學校最近有什麼活動嗎？','巷口商店':'老闆人很好，常常賒帳給我。','公園':'我在這裡運動好多年了。','補習班':'我家小孩也在這裡補習。'}},
+ {id:'bing',heightCm:150,name:'路人丙',tag:'路人',affinity:0,lines:['（低頭看手機）嗯？有事嗎？','這附近的貓都很親人。','你身上好像有股淡淡的清香……錯覺吧。'],loc:{'家':'你家窗台那隻貓真可愛。','學校':'圖書館的位置你知道嗎？','巷口商店':'我在等新口味的飲料上架。','公園':'草叢邊好像常有人掉東西。','補習班':'下課時間到了，人真多。'}},
+ {id:'ding',heightCm:166,name:'路人丁',tag:'路人',affinity:0,lines:['借過借過，我趕時間！','這座城市每天都有新鮮事。','有緣再見啦。'],loc:{'家':'快遞到了嗎？我在找門牌。','學校':'校門口的攤販越來越多了。','巷口商店':'買瓶水就走。','公園':'慢跑一圈，神清氣爽。','補習班':'接小孩放學，順路買點心。'}},
+{id:'npc-father-longshichang-home',heightCm:172,name:'龍世昌',aff0:68,tag:'爸爸',affinity:0,homeLoc:'家',lines:['回來了？冰箱有吃的。'],loc:{}},
+{id:'npc-mother-hewanting-home',heightCm:160,name:'何宛庭',aff0:72,tag:'媽媽',affinity:0,homeLoc:'家',lines:['今天在學校怎麼樣？先洗手吃飯。'],loc:{}},
+{id:'npc-grandfather-longtianfu-home',heightCm:168,name:'龍天福',aff0:70,tag:'祖父',affinity:0,homeLoc:'家',lines:['來，陪爺爺下盤棋。'],loc:{}},
+{id:'npc-grandmother-caifengzhu-home',heightCm:155,name:'蔡鳳珠',aff0:75,tag:'祖母',affinity:0,homeLoc:'家',lines:['乖孫，餓不餓？阿嬤煮給你吃。'],loc:{}},
+{id:'npc-brother-longting-home',heightCm:178,name:'龍霆',aff0:65,tag:'哥哥',affinity:0,homeLoc:'家',lines:['作業不會寫再來問我，零食不准偷吃。'],loc:{}},
+{id:'npc-teacher-kejingyi',heightCm:165,name:'柯靜宜',aff0:48,tag:'班導',affinity:0,homeLoc:'學校',lines:['作業交了嗎？上課專心一點。'],loc:{}},
+{id:'npc-principal-liaoqinghe',heightCm:170,name:'廖清河',aff0:38,tag:'校長',affinity:0,homeLoc:'學校',lines:['同學好，品格比成績更重要。'],loc:{}},
+{id:'npc-student-hongyikai',heightCm:170,name:'洪翊凱',aff0:45,tag:'同學',affinity:0,homeLoc:'學校',lines:['這題很簡單，你不會？'],loc:{}},
+{id:'npc-student-linjiawei',heightCm:175,name:'林家瑋',aff0:52,tag:'同學',affinity:0,homeLoc:'學校',lines:['放學打球啊，別跑！'],loc:{}},
+{id:'npc-student-fangyinuo',heightCm:168,name:'方以諾',aff0:46,tag:'同學',affinity:0,homeLoc:'學校',lines:['……要下棋嗎？'],loc:{}},
+{id:'npc-student-zhengyizhen',heightCm:162,name:'鄭宜蓁',aff0:50,tag:'班長',affinity:0,homeLoc:'學校',lines:['班級日誌還沒寫完，別吵。'],loc:{}},
+{id:'npc-student-huangyushan',heightCm:158,name:'黃郁珊',aff0:58,tag:'同學',affinity:0,homeLoc:'學校',lines:['欸欸，我跟你說喔！'],loc:{}},
+{id:'npc-student-jiangcaijie',heightCm:163,name:'江采潔',aff0:48,tag:'同學',affinity:0,homeLoc:'學校',lines:['我在畫窗外的雲，你看。'],loc:{}},
+{id:'npc-guchangqing',heightCm:168,name:'顧長青',aff0:32,tag:'修道老伯',affinity:0,homeLoc:'公園',lines:['小朋友，輸了請豆漿，敢不敢？'],loc:{}},
+{id:'npc-luxingzhou',heightCm:180,name:'陸行舟',aff0:28,tag:'年輕人',affinity:0,homeLoc:'公園',lines:['榕樹下風水好，坐坐？'],loc:{}},
+{id:'npc-suwanqing',heightCm:165,name:'蘇婉清',aff0:35,tag:'太極師傅',affinity:0,homeLoc:'公園',lines:['站姿不對，肩膀放鬆。'],loc:{}}
+];
+PASSERS.forEach(p=>{if(p.aff0)p.affinity=p.aff0;p.family=p.homeLoc==='家'});let currentPasser=null,passerTimer=null,pendingAffPop=null;
+function pickPasser(){return PASSERS[Math.floor(Math.random()*PASSERS.length)]}
+function spawnPasser(){currentPasser=pickPasser();renderPasser();return currentPasser}
+function renderPasser(){if(!currentPasser)return;
+ $('passerby').style.height=(70.2*(currentPasser.heightCm||158)/158).toFixed(1)+'%';
+ $('passerArt').src=DATA.passerArt[currentPasser.id];
+ $('passerTag').textContent=currentPasser.name+'・友好 '+currentPasser.affinity;
+ roles[currentPasser.name]=currentPasser.tag}
+function showPasser(p){if(p)currentPasser=p;if(!currentPasser)return;renderPasser();
+ $('passerby').classList.add('show');
+ if(curLoc!=='巷口商店')$('hero').style.left='74%';
+ flushAffPop();
+ if(passerTimer)clearTimeout(passerTimer);passerTimer=setTimeout(hidePasser,4500)}
+function hidePasser(){$('passerby').classList.remove('show');
+ if(curLoc!=='巷口商店'&&!eventLocked)$('hero').style.left='50%';
+ if(passerTimer){clearTimeout(passerTimer);passerTimer=null}}
+function addAffinity(p,delta){if(!p||!delta)return;const before=p.affinity;
+ p.affinity=Math.max(0,Math.min(100,p.affinity+delta));const actual=p.affinity-before;
+ renderPasser();if(actual)pendingAffPop={passer:p,delta:actual};
+ if($('passerby').classList.contains('show')&&currentPasser===p)flushAffPop()}
+function flushAffPop(){if(!pendingAffPop||pendingAffPop.passer!==currentPasser)return;
+ const el=$('passerby');const old=el.querySelector('.aff-pop');if(old)old.remove();
+ const d=pendingAffPop.delta;pendingAffPop=null;
+ const pop=document.createElement('span');pop.className='aff-pop '+(d>0?'up':'down');
+ pop.textContent='友好 '+(d>0?'+':'')+d;el.appendChild(pop);setTimeout(()=>pop.remove(),3100)}
+function talkPasser(){if(eventLocked)return;if(!currentPasser)spawnPasser();const p=currentPasser;
+ const pool=p.affinity>=30?['跟你聊天很開心，下次見！','你這孩子真有禮貌。']
+  :p.affinity>=10?['又是你啊，今天過得怎麼樣？','最近還好嗎？']
+  :[...p.lines,(p.loc[curLoc]||p.lines[0])];
+ talk(pickW(pool),p.name);addAffinity(p,2);showPasser(p)}
+function openPeopleList(){if(eventLocked)return;const box=$('peoplelist');box.innerHTML='';
+ PASSERS.filter(p=>p.homeLoc===curLoc).forEach(p=>{const b=document.createElement('button');b.className='prow';
+  b.innerHTML='<img src="'+DATA.passerArt[p.id]+'" alt="'+p.name+'"><div><b>'+p.name+'</b><span>'+p.tag+'・友好 '+p.affinity+'</span></div>';
+  b.onclick=()=>{closePanel('people');currentPasser=p;if(!seenIntro[p.name]){seenIntro[p.name]=1;showIntro(p,()=>talkPasser())}else talkPasser()};box.appendChild(b)});
+ $('people').style.display='block'}
+
+// phone/friends/intro
+function affInfo(p){const a=p.affinity;const t=a<=20?[p.family?'厭惡':'敵對','#ff5a5a']:a<=40?[p.family?'無視':'陌生','#ffd94d']:a<=60?[p.family?'友善':'友好','#fff']:a<=80?[p.family?'親密':'朋友','#5aff8a']:[p.family?'親愛':'摯友','#ff9de2'];return{label:t[0],color:t[1],stars:Math.floor(a/10)}}
+const INTRO={'龍世昌':'話不多，冰箱裡的宵夜總是他默默補上的。','何宛庭':'愛碎念的媽媽，碎念裡全是牽掛。','龍天福':'愛下棋的爺爺，輸贏看得比誰都重。','蔡鳳珠':'最疼孫輩的阿嬤，見面先問餓不餓。','龍霆':'嘴賤的哥哥，關鍵時刻卻最可靠。','柯靜宜':'嚴格的班導，護起學生來不留情面。','廖清河':'愛巡堂的校長，品格比成績更重要。','洪翊凱':'數學很強的同學，說話毒舌卻精準。','林家瑋':'體育股長，開朗衝動、重義氣。','方以諾':'安靜的圍棋社同學，慢熱而細膩。','鄭宜蓁':'負責的班長，直率公正。','黃郁珊':'活潑熱心的同學，愛分享大小事。','江采潔':'文靜的同學，總在畫窗外的雲。','顧長青':'涼亭裡的老棋手，輸了請豆漿。','陸行舟':'榕樹下的年輕人，說話半真半假。','蘇婉清':'太極教練，眼尖嚴格，只先看站姿。'};
+let seenIntro={},phoneMsgs=[{from:'何宛庭',text:'冰箱有芭樂，記得吃。',opts:['好，謝謝媽','等一下吃'],replies:['乖，別放太久。','記得就好。']},{from:'黃郁珊',text:'數學作業第3題你會嗎？',opts:['我教你','我也不會'],replies:['太好了！','那一起想。']}];
+function showIntro(p,cb){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;z-index:140;background:rgba(4,10,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer';const ai=affInfo(p);d.innerHTML='<img src="'+DATA.passerArt[p.id]+'" style="height:55%"><h2 style="color:'+ai.color+'">'+p.name+'</h2><div>'+p.tag+'・'+ai.label+' '+ai.stars+'★'+'</div><p style="padding:0 12%;text-align:center">'+(INTRO[p.name]||'')+'</p><div>點擊繼續</div>';d.onclick=()=>{d.remove();if(cb)cb()};document.getElementById('stage').appendChild(d)}
+function openPhone(){const old=document.getElementById('phoneov');if(old)old.remove();const P=DATA.phone;const d=document.createElement('div');d.id='phoneov';d.style.cssText='position:absolute;inset:2% 4%;z-index:135;color:#3a3226;display:flex;overflow:hidden;background:url('+P['ui-phone-frame']+') center/100% 100% no-repeat;padding:9% 4% 7%';let left='<div style="width:36%;overflow:auto;padding:2px">';PASSERS.filter(p=>p.homeLoc&&phoneMsgs.some(m=>m.from===p.name)).forEach(p=>{const ai=affInfo(p);left+='<div class="phc" data-n="'+p.name+'" style="display:flex;gap:6px;padding:8px 6px;cursor:pointer;margin-bottom:6px;background:url('+P['ui-phone-contact-row']+') center/100% 100% no-repeat;align-items:center"><img src="'+DATA.passerArt[p.id]+'" style="width:34px;height:44px;object-fit:cover;object-position:top;border-radius:50%"><div><b style="color:'+ai.color+'">'+p.name+'</b><br><small>'+p.tag+'・'+ai.label+'</small><br><small>'+ai.stars+'★</small></div></div>'});left+='</div>';d.innerHTML=left+'<div id="phchat" style="flex:1;padding:10px;overflow:auto">點左邊人物看詳情/訊息<button onclick="document.getElementById(\'phoneov\').remove()" style="float:right">✕</button></div>';document.getElementById('stage').appendChild(d);const bub=(t,out)=>'<div style="background:url('+P[out?'ui-phone-bubble-out':'ui-phone-bubble-in']+') center/100% 100% no-repeat;padding:14px 18px;margin:8px '+(out?'0 4px 8px 18%':'0 18% 8px 4px')+';color:#3a3226">'+t+'</div>';d.querySelectorAll('.phc').forEach(el=>el.onclick=()=>{d.querySelectorAll('.phc').forEach(x=>x.style.backgroundImage='url('+P['ui-phone-contact-row']+')');el.style.backgroundImage='url('+P['ui-phone-contact-row-selected']+')';const p=PASSERS.find(x=>x.name===el.dataset.n);const c=document.getElementById('phchat');const m=phoneMsgs.find(x=>x.from===p.name);c.innerHTML='<button onclick="document.getElementById(\'phoneov\').remove()" style="float:right">✕</button><h3 style="margin:2px 0">'+p.name+'</h3><p style="margin:4px 0">'+(INTRO[p.name]||'')+'</p>'+(m?bub(m.text,false)+(m.chosen===undefined?m.opts.map((o,i)=>'<button class="pho" data-i="'+i+'" style="display:block;width:92%;margin:6px auto;padding:12px;border:none;cursor:pointer;color:#3a3226;background:url('+P['ui-phone-reply-btn']+') center/100% 100% no-repeat">'+o+'</button>').join(''):bub(m.opts[m.chosen],true)+bub(m.replies[m.chosen],false)):'<p>尚無訊息</p>');c.querySelectorAll('.pho').forEach(b=>b.onclick=()=>{m.chosen=+b.dataset.i;c.querySelectorAll('.pho').forEach(x=>x.remove());c.innerHTML+=bub(m.opts[m.chosen],true)+bub(m.replies[m.chosen],false)})})}
+setInterval(()=>{let b=document.getElementById('phonebtn');const st=document.getElementById('stage');if(!st)return;if(curLoc==='家'&&!b){b=document.createElement('img');b.id='phonebtn';b.src=DATA.phone['ui-bedside-phone-icon-badge'];b.style.cssText='position:absolute;left:4%;bottom:27%;width:96px;z-index:95;cursor:pointer';b.onclick=openPhone;st.appendChild(b)}if(b)b.style.display=curLoc==='家'?'block':'none'},800);
+
+// ===== 撿到錢包 + 羅盤檢定 =====
+function roll100(){return Math.floor(Math.random()*100)}
+function addMoney(n){money+=n;renderTop()}
+function showEvent(text,btns){eventLocked=true;/* 用戶定：中間燈箱只要按鈕，標題敘述不用 */
+ const box=$('eventbtns');box.innerHTML='';
+ btns.forEach(b=>{const btn=document.createElement('button');btn.textContent=b[0];btn.disabled=!!b[2];btn.onclick=b[1];box.appendChild(btn)});
+ $('event').style.display='flex'}
+function closeEvent(){$('event').style.display='none'}
+function walletEndTalk(t,n){talk(t,n);walletDlgStep=3}
+function maybeWalletEvent(){if(walletEventDone)return;walletEventDone=true;eventLocked=true;
+ walletOwner=PASSERS.filter(p=>p.homeLoc==='學校'||p.homeLoc==='公園')[Math.floor(Math.random()*11)];currentPasser=walletOwner;renderPasser();hidePasser();
+ talk('咦，這是什麼？');walletDlgStep=1}
+function showWalletChoices(){showEvent('草叢邊躺著一個錢包，裡面似乎有不少錢……證件上的名字是「'+walletOwner.name+'」。',[
+ ['送到警察局',walletPolice],
+ ['據為己有'+(virtue>=40?'（道德≥40，不能選）':''),walletKeep,virtue>=40]])}
+function walletPolice(){const tip=1800;
+ showDice({mods:[{label:'外貌等級',value:({'醜陋':-40,'特色':-20,'平凡':0,'清新':20,'仙容':40}[attrs.appearanceName]||0)},{label:'道德',value:-(attrs.moral-50)}],formula:'外貌等級增幅、道德減幅',
+  ranges:[{min:-999,max:49,label:'<50',desc:walletOwner.name+'只道謝，沒有小費'},
+          {min:50,max:999,label:'≥50',desc:'失主給小費 '+tip+' 元'}],
+  onResolve:(roll,total)=>{
+   if(total>=50){addMoney(tip);addAffinity(walletOwner,10);
+    floatStat('+'+tip.toLocaleString()+' 金錢',0);floatStat('+10 '+walletOwner.name+'友好',6);walletEndTalk('太謝謝你了！這點小費請收下。',walletOwner.name)}
+   else{addAffinity(walletOwner,5);
+    floatStat('+5 '+walletOwner.name+'友好',0);walletEndTalk('謝謝你幫我送到警察局。',walletOwner.name)}}})}
+function walletKeep(){const gain=6000;
+ showDice({mod:0,formula:'據為己有，賭一把',
+  ranges:[{min:0,max:49,label:'0~49',desc:'被失主抓包訓話'},
+          {min:50,max:99,label:'50~99',desc:'獲得錢包 '+gain+' 元'}],
+  onResolve:(roll)=>{
+   if(roll>=50){addMoney(gain);
+    floatStat('+'+gain.toLocaleString()+' 金錢',0);walletEndTalk('……就當沒這回事。')}
+   else{virtue-=2;setMood(mood-40);advancePhase();addAffinity(walletOwner,-10);
+    floatStat('-2 道德',0);floatStat('-40 心相',6);floatStat('-10 '+walletOwner.name+'友好',12);walletEndTalk('那是我的錢包！年輕人怎麼可以這樣！',walletOwner.name)}}})}
+let diceState=null,outerDeg=0,innerDeg=0;
+(function buildWheel(){
+ const mk=(id,radius)=>{const w=$(id);
+  for(let d=0;d<10;d++){const sp=document.createElement('span');sp.className='num';sp.textContent=d;
+   sp.style.transform='rotate('+(d*36)+'deg) translateY('+radius+') rotate(180deg)';w.appendChild(sp)}};
+ mk('wheelOuter','-42.5cqw');mk('wheelInner','-25.5cqw');
+})();
+function ringTarget(d){return ((180-d*36)%360+360)%360}
+function renderFate(){$('diceFate').textContent='天命點 '+fate}
+function diceMods(cfg){return (cfg.mods&&cfg.mods.length)?cfg.mods.filter(m=>m.value):(cfg.mod?[{label:'修正',value:cfg.mod}]:[])}
+function modChip(m){return '<span class="mod-chip '+(m.value>0?'mod-plus':'mod-minus')+'">'+(m.value>0?'＋':'－')+m.label+' '+Math.abs(m.value)+'</span>'}
+function renderDiceFormulaPre(cfg){const mods=diceMods(cfg);
+ $('diceFormula').innerHTML=(cfg.formula?cfg.formula+'　':'')+(mods.length?mods.map(modChip).join(' '):'<span>無增減幅</span>')}
+function showDice(cfg){eventLocked=true;diceState={cfg,roll:null,spinning:false};closeEvent();renderFate();
+ renderDiceFormulaPre(cfg);
+ $('diceRanges').innerHTML=cfg.ranges.map((r,i)=>'<div class="row" id="dr'+i+'"><span class="rng">【'+r.label+'】</span>'+r.desc+'</div>').join('');
+ const c=$('diceCenter');c.disabled=false;c.textContent='啟動';c.className='';c.onclick=spinDice;$('diceModPop').className='';
+ $('diceBtns').innerHTML='';$('dice').style.display='flex'}
+let wheelAudio=null,wheelNoise=null;
+function wheelCtx(){try{if(!wheelAudio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;wheelAudio=new AC()}
+ if(wheelAudio.state==='suspended')wheelAudio.resume();return wheelAudio}catch(e){return null}}
+function wheelClick(ctx,when,freq,vol){
+ if(!wheelNoise){wheelNoise=ctx.createBuffer(1,ctx.sampleRate*0.05,ctx.sampleRate);
+  const d=wheelNoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+ const src=ctx.createBufferSource();src.buffer=wheelNoise;
+ const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=6;
+ const g=ctx.createGain();g.gain.setValueAtTime(vol,when);
+ g.gain.exponentialRampToValueAtTime(0.001,when+0.045);
+ src.connect(bp);bp.connect(g);g.connect(ctx.destination);src.start(when);src.stop(when+0.06)}
+function wheelDing(ctx,when){[[1568,0.20],[2093,0.10],[3136,0.05]].forEach(([f,v])=>{
+ const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;
+ const g=ctx.createGain();g.gain.setValueAtTime(v,when);
+ g.gain.exponentialRampToValueAtTime(0.001,when+0.75);
+ o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+0.8)})}
+function wheelBezierU(f){let lo=0,hi=1;
+ for(let i=0;i<24;i++){const t=(lo+hi)/2;const y=3*(1-t)*(1-t)*t*.75+3*(1-t)*t*t+t*t*t;if(y<f)lo=t;else hi=t}
+ const t=(lo+hi)/2;return 3*(1-t)*(1-t)*t*.12+3*(1-t)*t*t*.08+t*t*t}
+function playWheelSound(outerDelta,innerDelta){const ctx=wheelCtx();if(!ctx)return;
+ try{const t0=ctx.currentTime+0.02,dur=2.8;wheelClick(ctx,t0,1800,0.22);
+  const ticks=(delta,freq,vol,minGap)=>{let last=-1;
+   for(let k=1;k*18<delta;k++){const at=wheelBezierU(k*18/delta)*dur;
+    if(at-last<minGap)continue;last=at;wheelClick(ctx,t0+at,freq,vol)}};
+  ticks(outerDelta,2600,0.16,0.03);ticks(innerDelta,1700,0.07,0.045);
+ }catch(e){}}
+function animateMods(st,done){
+ const mods=diceMods(st.cfg);const c=$('diceCenter'),pop=$('diceModPop'),formulaEl=$('diceFormula');
+ let total=st.roll;const parts=['擲骰 '+st.roll];
+ const renderFormula=()=>{formulaEl.innerHTML=(st.cfg.formula?st.cfg.formula+'　':'')+parts.join(' ')+(mods.length?' ＝ '+total:'')};
+ renderFormula();if(!mods.length){finish();return}
+ let i=0;
+ const step=()=>{if(i>=mods.length){finish();return}
+  const m=mods[i++],from=total,to=total+m.value;
+  pop.textContent=m.label+' '+(m.value>0?'+':'')+m.value;
+  pop.className='show '+(m.value>0?'up':'down');
+  c.className=m.value>0?'mod-up':'mod-down';parts.push(modChip(m));
+  const dur=Math.min(900,Math.max(420,Math.abs(m.value)*36)),t0=performance.now();let lastShown=from;
+  const frame=now=>{const f=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-f,3);
+   total=Math.round(from+(to-from)*ease);
+   if(total!==lastShown){lastShown=total;const ctx=wheelCtx();if(ctx)wheelClick(ctx,ctx.currentTime,m.value>0?2400:1500,0.05)}
+   c.textContent=total;renderFormula();
+   if(f<1)requestAnimationFrame(frame);
+   else{total=to;c.textContent=total;renderFormula();c.className='';setTimeout(step,260)}};
+  requestAnimationFrame(frame)};
+ function finish(){total=st.roll+mods.reduce((a,m)=>a+m.value,0);
+  c.textContent=total;c.className='final';pop.className='';renderFormula();
+  const ctx=wheelCtx();if(ctx)wheelDing(ctx,ctx.currentTime+0.02);done(total)}
+ setTimeout(step,320);
+}
+function spinDice(){const st=diceState;if(!st||st.spinning)return;st.spinning=true;st.roll=roll100();
+ const c=$('diceCenter');c.disabled=true;c.textContent='……';c.className='';$('diceModPop').className='';
+ document.querySelectorAll('#diceRanges .row').forEach(r=>r.classList.remove('hit'));
+ $('diceBtns').innerHTML='';renderDiceFormulaPre(st.cfg);
+ const tens=Math.floor(st.roll/10),ones=st.roll%10;
+ const oT=ringTarget(ones),oCur=((outerDeg%360)+360)%360;
+ const oDelta=360*5+(((oT-oCur)%360+360)%360);outerDeg+=oDelta;
+ const iT=ringTarget(tens),iCur=((innerDeg%360)+360)%360;
+ const iDelta=360*4+(((iCur-iT)%360+360)%360);innerDeg-=iDelta;
+ playWheelSound(oDelta,iDelta);
+ $('wheelOuter').style.transform='rotate('+outerDeg+'deg)';
+ $('wheelInner').style.transform='rotate('+innerDeg+'deg)';
+ setTimeout(()=>{c.textContent=st.roll;
+  animateMods(st,total=>{st.spinning=false;
+   const idx=st.cfg.ranges.findIndex(r=>total>=r.min&&total<=r.max);
+   if(idx>=0)$('dr'+idx).classList.add('hit');
+   const box=$('diceBtns');box.innerHTML='';
+   const ok=document.createElement('button');ok.textContent='確定結果';
+   ok.onclick=()=>{$('dice').style.display='none';st.cfg.onResolve(st.roll,total)};
+   const rev=document.createElement('button');rev.textContent='天命逆轉（重骰・扣1點）';rev.disabled=fate<=0;
+   if(fate<=0)rev.textContent='天命逆轉（天命點不足）';
+   rev.onclick=()=>{if(fate<=0)return;fate--;renderFate();spinDice()};
+   box.appendChild(rev);box.appendChild(ok);
+  });
+ },2900)}
+// ===== 存讀檔 / 新遊戲 =====
+const SAVE_KEY='modern-cultivation-game-save-a';
+let newGameArmed=false;
+const DEFAULT_ATTRS={temper:48,worldly:52,moral:55,cultivation:45,insight:58,learning:5,physique:25,agility:10,will:10,sense:0,soul:0,mana:0,appearanceName:'清新'};
+let attrs={...DEFAULT_ATTRS};
+let heroGender='female'; // 創角後由選擇決定，文案差分用
+// 差分句：挑性情/處世/道德最偏離中庸(50)者，偏差<=10不插句
+function diffSentence(table){
+ if(!table)return '';
+ const all=[['temper',attrs.temper],['worldly',attrs.worldly],['moral',attrs.moral]]
+  .map(([k,v])=>[k,v,Math.abs(v-50)]);
+ const mx=Math.max(...all.map(c=>c[2]));
+ const tied=all.filter(c=>c[2]===mx);
+ const cand=tied[Math.floor(Math.random()*tied.length)];
+ if(cand[2]<=10)return '';
+ return table[cand[0]+(cand[1]<50?'Low':'High')]||''}
+function gearStatus(t){$('gearStatus').textContent=t||''}
+function openGearMenu(ev){if(ev)ev.stopPropagation();$('gearMenu').style.display='block';
+ newGameArmed=false;$('newBtn').textContent='新遊戲';
+ let has=false;try{has=!!localStorage.getItem(SAVE_KEY)}catch(e){}
+ $('loadBtn').disabled=!has;
+ gearStatus(eventLocked?'事件進行中，先完成事件再存讀檔。':(has?'已有存檔，可以讀檔。':'尚無存檔。'))}
+function applyLoadedState(){updateRoom();setMood(mood);renderTop();
+ $('npc').style.display=curLoc==='巷口商店'?'block':'none';
+ $('hero').style.left=curLoc==='巷口商店'?'74%':'50%';
+ hidePasser();spawnPasser();setActions()}
+function saveGame(){if(eventLocked){gearStatus('事件進行中，先完成事件再存檔。');return}
+ const data={version:1,savedAt:new Date().toISOString(),pi,mood,day,money,curLoc,virtue,appearance,fate,jiahuoAff,walletEventDone,attrs:{...attrs},bag:{...bag},passers:PASSERS.map(p=>({id:p.id,affinity:p.affinity}))};
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));$('loadBtn').disabled=false;
+  gearStatus('已存檔：'+curLoc+'・'+phases[pi]+'，心相 '+mood+'。')}
+ catch(e){gearStatus('存檔失敗：瀏覽器不允許本機存檔。')}}
+function loadGame(){if(eventLocked){gearStatus('事件進行中，先完成事件再讀檔。');return}
+ let data=null;try{data=JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){}
+ if(!data){gearStatus('尚無存檔。');return}
+ pi=Math.max(0,Math.min(3,data.pi|0));mood=(typeof data.mood==='number')?data.mood:12;
+ day=data.day||1;money=(typeof data.money==='number')?data.money:999999;
+ curLoc=['家','學校','巷口商店','公園','補習班'].includes(data.curLoc)?data.curLoc:'家';
+ virtue=(typeof data.virtue==='number')?data.virtue:10;
+ appearance=(typeof data.appearance==='number')?data.appearance:18;
+ fate=(typeof data.fate==='number')?data.fate:5;jiahuoAff=data.jiahuoAff||0;
+ walletEventDone=!!data.walletEventDone;attrs={...DEFAULT_ATTRS,...(data.attrs||{})};
+ Object.keys(bag).forEach(k=>delete bag[k]);Object.assign(bag,data.bag||{});
+ (data.passers||[]).forEach(sp=>{const p=PASSERS.find(x=>x.id===sp.id);if(p)p.affinity=sp.affinity||0});
+ applyLoadedState();closePanel('gearMenu');talk('讀檔完成，來到'+curLoc+'。')}
+function newGame(){if(eventLocked){gearStatus('事件進行中，先完成事件再開新遊戲。');return}
+ if(!newGameArmed){newGameArmed=true;$('newBtn').textContent='再按一次確定新遊戲';
+  gearStatus('新遊戲會重置目前進度（存檔不刪除）。');return}
+ pi=0;mood=12;day=1;money=999999;curLoc='家';virtue=10;appearance=18;fate=5;jiahuoAff=0;
+ walletEventDone=false;walletOwner=null;attrs={...DEFAULT_ATTRS};
+ Object.keys(bag).forEach(k=>delete bag[k]);bag['國中課本']=1;PASSERS.forEach(p=>p.affinity=0);
+ applyLoadedState();closePanel('gearMenu');talk('三月上旬的早晨。')}
+// ===== 狀態頁 =====
+const ATTR_DEFS=[
+ ['心相',()=>mood,['絕望','失落','普通','開心','燦笑']],
+ ['性情',()=>attrs.temper,['懦夫','謹慎','中庸','勇敢','魯莽']],
+ ['處世',()=>attrs.worldly,['矯情','知禮','中庸','豪爽','粗魯']],
+ ['道德',()=>attrs.moral,['惡棍','壞人','中庸','良善','聖人']],
+ ['修養',()=>attrs.cultivation,['瘋狂','暴躁','中庸','沉著','氣質']],
+ ['悟性',()=>attrs.insight,['木頭','遲鈍','中庸','聰慧','天才']]];
+function attrTier(v,words){v=Math.max(0,Math.min(100,v));return words[Math.min(4,Math.floor(v/20))]}
+const HEX_DEFS=[['體質','體修武術、肉身防禦、血量'],['神魂','靈魂攻防，輪迴帶 1/3'],['神識','氣與靈力控制、感知'],['靈力','法術攻防'],['身法','速度、閃避'],['意志','特殊狀態防禦、部分檢定']];
+function hexPoints(r,cx,cy){return HEX_DEFS.map((d,i)=>{const a=-Math.PI/2+i*Math.PI/3;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ')}
+function renderStatus(){
+ const rows=ATTR_DEFS.map(d=>{const v=Math.max(0,Math.min(100,d[1]()));
+  return '<div class="row"><b>'+d[0]+'</b><span class="bar"><i style="width:'+v+'%"></i></span><span class="val">'+attrTier(v,d[2])+' '+v+'</span></div>'}).join('');
+ const cx=110,cy=96,R=78;
+ const _hv=d=>d[0]==='體質'?attrs.physique:d[0]==='身法'?attrs.agility:d[0]==='意志'?(attrs.will||0):d[0]==='神識'?(attrs.sense||0):d[0]==='神魂'?(attrs.soul||0):(attrs.mana||0);
+ const labels=HEX_DEFS.map((d,i)=>{const a=-Math.PI/2+i*Math.PI/3;const x=cx+(R-16)*Math.cos(a),y=cy+(R-20)*Math.sin(a);return '<text x="'+x.toFixed(1)+'" y="'+(y-2).toFixed(1)+'" text-anchor="middle" font-size="11" fill="#9fd8ff">'+d[0]+'</text><text x="'+x.toFixed(1)+'" y="'+(y+11).toFixed(1)+'" text-anchor="middle" font-size="12" fill="#ffffff">'+_hv(d)+'</text>'}).join('');
+ const hex='<svg class="hex" width="220" height="192" viewBox="0 0 220 192"><polygon points="'+hexPoints(R+8,cx,cy)+'" fill="#123a6b" stroke="#7fd4ff" stroke-width="2"/><polygon points="'+hexPoints(R,cx,cy)+'" fill="#0a1e3d" stroke="#3a7bd5"/><polygon points="'+HEX_DEFS.map((d,i)=>{const a=-Math.PI/2+i*Math.PI/3;const r=(R-28)*Math.min(1,_hv(d)/100);return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ')+'" fill="#f2f2f2"/>'+labels+'</svg>';
+ const mortal=rows
+  +'<div class="row"><b>學問</b><span class="bar"><i style="width:'+attrs.learning+'%"></i></span><span class="val">'+attrs.learning+'</span></div>'
+  +'<div class="note">學問：學習測驗檢定使用（0~100）；悟性決定學問取得與修練速度。<br>外貌：'+attrs.appearanceName+'（開局決定：醜陋／特色／平凡／清新／仙容）</div>';
+ const hexPage=hex
+  +'<div class="note">'+HEX_DEFS.map(d=>d[0]+'：'+d[1]).join('；')+'。<br>靈力：練氣靈氣→築基真元→金丹丹元→元嬰嬰元→化神神元；突破 5 點換 1 點下一階，威力每階 ×5。<br>體力＝血量，由體質決定；法力上限由靈力＋神魂決定，恢復速度由意志決定。</div>';
+ const soulPage='<div class="note">天道業力：0（-9999~+9999）<br>NPC 業力：尚無紀錄<br>神佛相應：尚無（修練特定功法增加，綁定本元神）</div>';
+ const friendPage='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+PASSERS.filter(p=>p.homeLoc).map(p=>{const ai=affInfo(p);const prog=p.affinity%10;return '<div class="fr" data-n="'+p.name+'" style="cursor:pointer;text-align:center;background:rgba(255,255,255,.08);border-radius:8px;padding:6px"><img src="'+DATA.passerArt[p.id]+'" style="width:100%;height:110px;object-fit:cover;object-position:top"><div><b style="color:'+ai.color+'">'+p.name+'</b> '+' '+ai.stars+'★'+'</div><div style="background:#333;height:8px;border-radius:4px"><i style="display:block;height:100%;width:'+(prog*10)+'%;background:#ffd24d;border-radius:4px"></i></div><small>'+prog+'/10</small></div>'}).join('')+'</div>';
+ $('statusBody').innerHTML=
+  '<h2>龍婧・主角</h2><div class="sub">境界：凡人　修為：0　靈根：未覺醒（先天天賦）<br>體力（血量）：100/100　法力：0/0（未開啟修練）<br>金錢：'+money.toLocaleString()+'　天命點：'+fate+'</div>'
+  +'<div class="tabs"><button class="sel" onclick="showStatusTab(0,this)">凡間屬性</button><button onclick="showStatusTab(1,this)">修練六角</button><button onclick="showStatusTab(2,this)">本元神</button><button onclick="showStatusTab(3,this)">好友</button></div>'
+  +'<div class="stab">'+mortal+'</div><div class="stab" style="display:none">'+hexPage+'</div><div class="stab" style="display:none">'+soulPage+'</div><div class="stab" style="display:none;max-height:46vh;overflow:auto">'+friendPage+'</div>';setTimeout(()=>document.querySelectorAll('.fr').forEach(el=>el.onclick=()=>showIntro(PASSERS.find(x=>x.name===el.dataset.n))),50);
+}
+function showStatusTab(i,btn){document.querySelectorAll('#statusPage .stab').forEach((el,j)=>el.style.display=j===i?'block':'none');
+ document.querySelectorAll('#statusPage .tabs button').forEach((el,j)=>el.classList.toggle('sel',j===i))}
+function openStatusPage(){if(eventLocked)return;closePanel('gearMenu');renderStatus();$('statusPage').style.display='block'}
+// ===== 下方功能列 =====
+$('bot').style.cursor='pointer';
+function closeFuncPanels(){['statusPage','shop','people','bookPick','gearMenu'].forEach(id=>{const el=$(id);if(el)el.style.display='none'});
+ if($('mapov').style.display==='block'){$('mapov').style.display='none';$('zone').style.visibility=''}}
+$('bot').onclick=function(e){
+ const r=$('bot').getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+ const i=Math.min(4,Math.floor(x*5));
+ closeFuncPanels();
+ if(i===2){if(dlgActive||eventLocked)return;$('mapov').style.display='block';$('zone').style.visibility='hidden'}
+ else if(i===4){openStatusPage()}
+ else if(dlgActive||eventLocked)return;
+ else if(i===0)talk('裝備：V0.1 開放，先把日子過好。');
+ else if(i===1)showBag();
+ else if(i===3)talk('技能：尚未開啟修練，凡人先讀書鍛鍊。');
+};
+// ===== 初始 =====
+updateRoom();setMood(mood);spawnPasser();setActions();renderTop();
+talk('三月上旬的早晨。');
+</script></body></html>
