@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>現代都市修仙遊戲 V0.1.22</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>現代都市修仙遊戲 V0.1.47</title>
 <style>*{box-sizing:border-box;margin:0}body{background:#111;display:flex;justify-content:center;align-items:flex-start}#stage{position:fixed;top:-6px;left:50%;transform:translateX(-50%);width:min(100vw,56.25vh);aspect-ratio:9/16;overflow:hidden;font-family:"Noto Serif TC",serif}
 #bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#hero{position:absolute;left:50%;bottom:12%;height:78%;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}@keyframes breatheNpc{0%,100%{transform:scale(1,1)}50%{transform:scale(1.0156,1.0039)}}@keyframes breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.0156,1.0039)}}
 #top{position:absolute;top:0;left:0;width:100%}#top>img{width:100%;display:block}#dots img{width:78%;display:block;margin:auto}
@@ -12,11 +12,14 @@
 #name{position:absolute;left:11%;top:5.5%;color:#ffe9b0;font-size:clamp(12px,2.6vw,19px)}#dlg{position:absolute;left:8%;top:28%;right:12%;color:#fff;font-size:clamp(12px,2.6vw,18px);line-height:1.6}
 #bot{z-index:70;position:absolute;bottom:0;left:0;width:100%}#bot img{width:100%;display:block}
 #ver{position:absolute;right:2%;top:8%;color:#fff8;font-size:12px}
+
+#mood{font-size:11px!important;transform:translate(10px,calc(-50% - 3px))!important}
+#money{font-size:10px!important}
+.act img{transform:translateY(12px)}
+
 #mood{left:11.5%!important;width:12.5%;top:50%!important;transform:translateY(-50%);text-align:center;font-size:12px!important;white-space:nowrap}
 #money{left:56.5%!important;width:12%;top:50%!important;transform:translateY(-50%);text-align:center;font-size:12px!important;white-space:nowrap}
-#dots{left:80.5%!important;top:16%!important}
 
-#zone{bottom:11%!important}
 .act span{font-size:15px!important;white-space:nowrap}
 
 #bg{transform:translateY(-4%) scale(1.08)}
@@ -30,15 +33,11 @@
 #gearHot{position:absolute;left:0;top:0;width:10%;height:6.5%;background:transparent;border:0;z-index:92;cursor:pointer}
 .homehot{position:absolute;z-index:20;cursor:pointer}
 #passerby{display:block;position:absolute;left:0;bottom:12%;height:72%;z-index:30;pointer-events:none;transform:translateX(-110%);transition:transform .6s ease;visibility:hidden}
-#zone{z-index:108}
 #mapov{z-index:112}
 #mood{left:calc(11.5% + 17px);top:calc(34% - 3px);font-size:clamp(9px,1.8vw,14px)}
 #date{left:calc(38% - 4px);top:calc(34% - 4px)}
 #money{left:calc(57% - 2px);top:calc(34% - 1px);font-size:clamp(8px,1.6vw,12px)}
-#dots{left:calc(69.3% - 3px);top:calc(16% + 7px);width:calc(29.5% - 6px);justify-content:space-between}
 #dots img{width:62%}
-#dlg{left:calc(8% + 10px)}
-#name{white-space:nowrap}
 #passerby.show{transform:translateX(0);visibility:visible}
 #passerby .art{height:100%;transform-origin:50% 100%;animation:breatheNpc 3.6s ease-in-out infinite}
 #passerby .tag{position:absolute;left:50%;top:0;transform:translate(-50%,-118%);white-space:nowrap;background:rgba(8,30,70,.9);border:1px solid #7fd4ff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;color:#ffe9b0}
@@ -106,11 +105,49 @@
 .shoprow button{width:88px;height:42px;flex:none;border-radius:12px;border:2px solid #39d0c0;background:linear-gradient(180deg,#14555a,#0d3a40);color:#eafffb;font-weight:700;font-size:17px}.shoprow button.soldout{border-color:#8a3a3a;background:#4a1414;color:#d8a7a7}
 .shoptab{flex:1;height:46px;border-radius:12px;border:2px solid #2a6ea8;background:#081c3a;color:#9fd8ff;font-size:22px;font-weight:700}
 .shoptab.sel{background:linear-gradient(180deg,#1d5a8a,#123a6b);color:#ffe9b0;border-color:#7fd4ff;box-shadow:inset 0 -3px 0 #e8b64c}
+#zone{bottom:16%!important}
+#dots{left:67.6%!important;width:28.8%!important;top:10%!important}
+#chat{bottom:7%!important}
+#dlg{font-size:14px!important}
+#name{font-size:15px!important}
+#money{font-size:8px!important;transform:translate(-4px,-50%)!important}
+#dots{transform:translate(3px,8px)}
+.act img{transform:translateY(18px)!important}
+#mood{transform:translate(10px,calc(-50% - 1px))!important}
+.panel{padding-top:9px!important;font-size:15px}
+.panel h2{font-size:20px!important;margin-top:0}
+#money{font-size:9px!important}
+#dots{transform:translate(3px,9px);width:27.8%!important}
+.act img{transform:translate(-18px,18px)!important}
+.panel{padding-top:14px!important}
+.act img{transform:translate(-36px,18px)!important}
+.act img{transform:translate(-54px,18px)!important}
+.act img{transform:none!important}
+.act img:nth-child(2){top:calc(-22% + 18px)!important}
+#dots{transform:translate(5px,9px)!important}
+#date{font-size:13px!important}
+.act img:nth-child(2){left:38%!important}
+#dots{transform:translate(6px,9px)!important}
+.panel{padding-top:30px!important}
+.act img:nth-child(2){left:calc(38% - 3px)!important;top:calc(-22% + 8px)!important}
+.panel{padding-top:42px!important;font-size:14px!important}
+.panel h2{font-size:19px!important}
+.act img:nth-child(2){left:calc(38% - 6px)!important}
+.panel{padding-top:54px!important}
+.panel button{font-size:13px!important}
+.act img:nth-child(2){left:calc(38% - 8px)!important}
+.panel{font-size:13px!important}
+.act img:nth-child(2){left:calc(38% - 9px)!important}
+#invPanel{padding-top:36px!important}
+.prow{font-size:13px!important}
+.prow b{font-size:15px!important}
+#zone{z-index:108!important}
+#chat{z-index:109!important}
 </style></head><body>
 <div id="stage"><button id=mapbtn style="position:absolute;left:40%;bottom:0;width:20%;height:13%;background:transparent;border:0;z-index:90;cursor:pointer" onclick="if(!dlgActive&&!eventLocked){document.getElementById('mapov').style.display='block';document.getElementById('zone').style.visibility='hidden'}"></button><div id="mapov" style="position:absolute;inset:0;background:rgba(0,0,20,.55);display:none;z-index:95" onclick="this.style.display='none';document.getElementById('zone').style.visibility=''"><img src="__ASSET7__" style="width:84%;margin:20.5% 8%;max-height:74%;object-fit:contain;border-radius:12px"><img src="__ASSET8__" style="position:absolute;left:6%;top:10.2%;width:88%;aspect-ratio:3/4;pointer-events:none"><button style="position:absolute;left:22%;top:23%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('家')">家</button><button style="position:absolute;left:72%;top:31%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('學校')">學校</button><button style="position:absolute;left:38%;top:47%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('巷口商店')">巷口商店</button><button style="position:absolute;left:80%;top:60%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('補習班')">補習班</button><button style="position:absolute;left:28%;top:69%;transform:translate(-50%,-50%);background:rgba(8,30,70,.85);color:#ffe9b0;border:1px solid #7fd4ff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer" onclick="event.stopPropagation();moveLoc('公園')">公園</button><button style="position:absolute;left:50%;transform:translateX(-50%);bottom:15.5%;width:34%;background:none;border:0;padding:0;cursor:pointer" onclick="event.stopPropagation();document.getElementById('mapov').style.display='none';document.getElementById('zone').style.visibility=''"><img src="__ASSET9__" style="width:100%;display:block"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffe9b0;font-size:15px;text-shadow:0 1px 3px #000">關閉地圖</span></button></div><img id="bg" src="__ASSET10__">
 <img id="hero" src="__ASSET11__">
 <img id="npc" src="__ASSET12__" style="position:absolute;left:-4%;bottom:12%;height:72%;display:none;transform-origin:50% 100%;animation:breatheNpc 3.6s ease-in-out infinite"><div id="top"><img src="__ASSET13__"><div id="mood">心相 50</div><div id="date">三月上旬・早</div><div id="money">1,250</div><div id="dots"><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET14__" style="width:72%"></span><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET15__" style="width:72%"></span><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET16__" style="width:72%"></span><span style="display:inline-block;text-align:center;flex:1"><img src="__ASSET17__" style="width:72%"></span></div></div>
-<div id="ver">V0.1.22</div>
+<div id="ver">V0.1.47</div>
 <div id="zone"><div id="actions"></div><div id="chat"><img src="__ASSET18__"><div id="name">龍婧・主角</div><div id="dlg"></div></div></div>
 
 <button id="gearHot" aria-label="設定" onclick="openGearMenu(event)"></button>
@@ -152,7 +189,7 @@ const ACTICONS={"閱讀": "__ASSET176__", "鍛鍊": "__ASSET177__", "休息": "_
 
 function renderTop(){
  $('mood').textContent='心相 '+mood;
- const m=['一','二','三','四','五','六','七','八','九','十','十一','十二'][(2+Math.floor((day-1)/30))%12];
+ const m=['一','二','三','四','五','六','七','八','九','十','十一','十二'][(0+Math.floor((day-1)/30))%12];
  const x=['上旬','中旬','下旬'][Math.floor(((day-1)%30)/10)];
  $('date').textContent=m+'月'+x;
  $('money').textContent=money.toLocaleString();
@@ -176,7 +213,7 @@ function floatStat(txt,dy){if(window.__deferFloat){window.__floatQ.push([txt,dy]
  $('stage').appendChild(f);if(!dlgActive)setTimeout(()=>{f.style.opacity='0';setTimeout(()=>f.remove(),400)},2000)}
 function pickW(a){const F=['跌倒','不順','受傷','爆炸','睡著','處罰','惡夢','失眠','讀不下去','擊中','連敗'];const fails=a.filter(o=>F.some(f=>(o.name||'').includes(f))),oks=a.filter(o=>!fails.includes(o));if(fails.length&&oks.length){const p=mood<=0?0.4:mood<20?0.2:null;if(p!==null)return Math.random()<p?fails[Math.floor(Math.random()*fails.length)]:oks[Math.floor(Math.random()*oks.length)]}const w=a.map(o=>F.some(f=>(o.name||'').includes(f))?1:3);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){r-=w[i];if(r<0)return a[i]}return a[0]}
 function talk(t,n){if(n===undefined)n='龍婧';setSpeaker(n||'龍婧');dlgActive=true;
- $('actions').style.display='none';$('chat').style.display='block';
+ $('actions').style.display='none';$('chat').style.display='block';if(restShowing){imgFirst=true;$('chat').style.display='none'}
  $('name').innerHTML=n+(roles[n]?' <small style="font-size:.6em;opacity:.85">'+roles[n]+'</small>':'');
  dlgPages=splitTalk(t);dlgPage=0;showDlgPage();
  const p=PASSERS.find(x=>x.name===n);if(p){showPasser(p);if(eventLocked&&passerTimer)clearTimeout(passerTimer)}else if(n&&!eventLocked)hidePasser();const pb=document.getElementById('passerby');if(pb)pb.style.filter=n&&p?'':'brightness(.55)'}
@@ -196,8 +233,9 @@ function sfxPluck(up){try{_ac=_ac||new (window.AudioContext||window.webkitAudioC
  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  src.connect(lp).connect(g).connect(_ac.destination);src.start()}catch(e){}}
 function endDlg(){document.querySelectorAll('.float').forEach(f=>setTimeout(()=>{f.style.opacity='0';setTimeout(()=>f.remove(),400)},2000));dlgActive=false;doAdvance();setSpeaker(null);$('chat').style.display='none';$('actions').style.display='flex';if(window.__afterDlg){const f=window.__afterDlg;window.__afterDlg=null;if(f===flushFloats&&curLoc!=='巷口商店'){$('hero').style.left='50%';hidePasser()}f()}else{eventLocked=false;if(curLoc!=='巷口商店'){$('hero').style.left='50%';hidePasser()}}}
-let restShowing=false;
+let restShowing=false,imgFirst=false;
 function advanceDlg(){
+ if(imgFirst){imgFirst=false;$('chat').style.display='block';return}
  if(dlgPage<dlgPages.length-1){dlgPage++;showDlgPage();return}
  if(restShowing){restShowing=false;$('restEvent').style.display='none';endDlg();return}
  if(walletDlgStep===1){walletDlgStep=2;talk('是錢包耶！是誰的呢？？');return}
@@ -283,7 +321,7 @@ const F=[['體質','physique'],['神魂','soul'],['神識','sense'],['靈力','m
 d.innerHTML='<b>測試調值</b> <button onclick="document.getElementById(\'testpanel\').remove()" style="float:right">✕</button>'+F.map(f=>'<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:44px">'+f[0]+'</span><input type="range" min="0" max="100" value="'+(attrs[f[1]]||0)+'" style="flex:1" oninput="attrs.'+f[1]+'=+this.value;this.nextElementSibling.textContent=this.value;renderStatus()"><b style="width:36px;text-align:right">'+(attrs[f[1]]||0)+'</b></div>').join('');
 document.getElementById('stage').appendChild(d)}
 
-setTimeout(()=>{const st=document.getElementById('stage');st.style.width='1080px';st.style.height='1920px';st.style.aspectRatio='auto';st.style.transformOrigin='top center';[...st.children].forEach(c=>c.style.zoom='2.4');const fit=()=>{const sc=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform='translateX(-50%) scale('+sc+')'};addEventListener('resize',fit);fit();setInterval(fit,800)},100);
+setTimeout(()=>{const st=document.getElementById('stage');st.style.width='1080px';st.style.height='1920px';st.style.aspectRatio='auto';st.style.transformOrigin='top center';[...st.children].forEach(c=>c.style.zoom='2.4');const fit=()=>{const sc=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform='translateX(-50%) scale('+sc+')'};addEventListener('resize',fit);fit();setInterval(()=>{document.querySelectorAll('#stage>*').forEach(c=>c.style.zoom='2.4');fit()},800)},100);
 let chipsEvDone=false;setTimeout(()=>{const b=document.createElement('button');b.textContent='測試事件';b.style.cssText='position:absolute;right:2%;top:8%;z-index:200';b.onclick=e=>{e.stopPropagation();chipsEvDone=false;eventLocked=false;window.__afterDlg=null;dlgActive=false;chipsEvent()};document.getElementById('stage').appendChild(b)},500);
 function talkSeq(list,done){if(!list.length){if(done)done();return}const [t,n]=list[0];talk(t,n);window.__afterDlg=()=>talkSeq(list.slice(1),done)}
 function flushFloats(){window.__deferFloat=false;(window.__floatQ||[]).forEach(f=>floatStat(f[0],f[1]));window.__floatQ=[]}
@@ -467,11 +505,11 @@ function useItem(k){if(!(bag[k]>0))return;bag[k]--;let _hurt=false;if(k==='白�
 function closeDetail(){document.getElementById('invDetail').style.display='none'}
 function itemDetail(k){let p=document.getElementById('invDetail');if(!p){p=document.createElement('div');p.id='invDetail';p.className='panel';p.style.zIndex=120;p.style.backgroundImage='url('+INV.frame+')';p.style.backgroundSize='100% 100%';p.style.padding='36px 30px';document.getElementById('stage').appendChild(p)}p.style.display='block';p.innerHTML='<h2>'+k+' <span class="x" onclick="closeDetail()">✕</span></h2>'+(BOOKIMGS[k]?'<img src="'+BOOKIMGS[k]+'" style="width:160px;height:160px;object-fit:contain;display:block;margin:24px auto">':'')+'<p>'+(ITEMDESC[k]||'')+'</p><p>'+(ITEMDETAIL[k]||'尚無詳述。')+'</p>'}
 const ITEMDETAIL={'傳承玉珮':'微光流轉的玉珮，來歷不明，功能未知。','般若波羅密心經':'五級經驗書，需學問10，讀完悟性+1、佛學+1、性情-3、修養+3。'};
-let statusFx=[{n:'拉傷',left:1},{n:'外傷',left:1}];setTimeout(renderStatusFx,100);function addStatus(n){let dur=n==='拉傷'?8:12;statusFx=statusFx.filter(x=>x.n!==n);statusFx.push({n,left:dur,fresh:1});renderStatusFx()}function renderStatusFx(){let d=document.getElementById('statusFx');if(!d){d=document.createElement('div');d.id='statusFx';d.style.cssText='position:absolute;left:2%;top:14%;display:flex;flex-direction:column;gap:6px;z-index:90';document.getElementById('stage').appendChild(d)}d.innerHTML=statusFx.map(x=>'<div style="position:relative;width:44px;height:44px"><img src="'+BOOKIMGS[x.n]+'" title="'+x.n+'" style="width:44px;height:44px"><span style="position:absolute;right:0;bottom:0;background:#000a;color:#fff;font-size:11px;padding:0 3px;border-radius:4px">'+x.left+'</span></div>').join('')}function tickStatus(){statusFx.forEach(x=>x.left--);statusFx=statusFx.filter(x=>x.left>0);renderStatusFx()}
+let statusFx=[{n:'拉傷',left:1},{n:'外傷',left:1}];setTimeout(renderStatusFx,100);function addStatus(n){let dur=n==='拉傷'?8:12;statusFx=statusFx.filter(x=>x.n!==n);statusFx.push({n,left:dur,fresh:1});renderStatusFx()}function renderStatusFx(){let d=document.getElementById('statusFx');if(!d){d=document.createElement('div');d.id='statusFx';d.style.cssText='position:absolute;left:2%;top:14%;display:flex;flex-direction:column;gap:6px;z-index:90';document.getElementById('stage').appendChild(d)}d.innerHTML=statusFx.map(x=>'<div style="position:relative;width:36px;height:36px"><img src="'+BOOKIMGS[x.n]+'" title="'+x.n+'" style="width:36px;height:36px"><span style="position:absolute;right:0;bottom:0;background:#000a;color:#fff;font-size:11px;padding:0 3px;border-radius:4px">'+x.left+'</span></div>').join('')}function tickStatus(){statusFx.forEach(x=>x.left--);statusFx=statusFx.filter(x=>x.left>0);renderStatusFx()}
 function showBag(){let p=document.getElementById('invPanel');if(!p){p=document.createElement('div');p.id='invPanel';p.className='panel';p.style.backgroundImage='url('+INV.frame+')';p.style.backgroundSize='100% 100%';p.style.padding='36px 30px';document.getElementById('stage').appendChild(p)}
  const tabs=['裝備','消耗品','書籍','特殊道具'];
  const items=Object.keys(bag).filter(k=>bag[k]>0&&itemCat(k)===invTab);
- p.innerHTML='<h2 style="margin-bottom:16px">物品欄 <span class="x" onclick="document.getElementById(\'invPanel\').style.display=\'none\'">✕</span></h2><div style="display:flex;gap:6px">'+tabs.map(t=>'<button onclick="invTab=\''+t+'\';showBag()" style="flex:1;padding:8px;border-radius:10px;border:1px solid #6fd3ff;background:'+(t===invTab?'#1c5f8a':'#0a2440')+';color:#ffe9b0">'+t+'</button>').join('')+'</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+(items.length?items.map(k=>'<div title="'+(ITEMDESC[k]||k)+'" style="padding:8px 12px;display:flex;align-items:center;gap:12px;background:rgba(10,36,64,.8);border:1px solid #6fd3ff;border-radius:12px">'+(BOOKIMGS[k]?'<img src="'+BOOKIMGS[k]+'" style="width:48px;height:48px;object-fit:contain">':'')+'<b style="flex:1">'+k+'</b><span>×'+bag[k]+'</span>'+(invTab==='消耗品'?'<button onclick="useItem(\''+k+'\')" style="background:none;border:none;padding:0"><img src="'+INVB.use+'" style="height:32px;width:64px;object-fit:fill"></button>':invTab==='裝備'?'<button onclick="talk(\'裝備了'+k+'。\')" style="background:none;border:none;padding:0"><img src="'+INVB.equip+'" style="height:32px;width:64px;object-fit:fill"></button>':'')+'<button onclick="itemDetail(\''+k+'\')" style="background:none;border:none;padding:0"><img src="'+INVB.detail+'" style="height:32px;width:64px;object-fit:fill"></button></div>').join(''):'<div>尚無</div>')+'</div>';
+ p.innerHTML='<h2 style="margin-bottom:16px">物品欄 <span class="x" onclick="document.getElementById(\'invPanel\').style.display=\'none\'">✕</span></h2><div style="display:flex;gap:6px">'+tabs.map(t=>'<button onclick="invTab=\''+t+'\';showBag()" style="flex:1;padding:8px;border-radius:10px;border:1px solid #6fd3ff;background:'+(t===invTab?'#1c5f8a':'#0a2440')+';color:#ffe9b0">'+t+'</button>').join('')+'</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+(items.length?items.map(k=>'<div onclick="itemDetail(\''+k+'\')" title="'+(ITEMDESC[k]||k)+'" style="cursor:pointer;padding:8px 12px;display:flex;align-items:center;gap:12px;background:rgba(10,36,64,.8);border:1px solid #6fd3ff;border-radius:12px">'+(BOOKIMGS[k]?'<img src="'+BOOKIMGS[k]+'" style="width:48px;height:48px;object-fit:contain">':'')+'<b style="flex:1">'+k+'</b><span>×'+bag[k]+'</span>'+(invTab==='消耗品'?'<button onclick="event.stopPropagation();useItem(\''+k+'\')" style="background:none;border:none;padding:0"><img src="'+INVB.use+'" style="height:32px;width:64px;object-fit:fill"></button>':invTab==='裝備'?'<button onclick="talk(\'裝備了'+k+'。\')" style="background:none;border:none;padding:0"><img src="'+INVB.equip+'" style="height:32px;width:64px;object-fit:fill"></button>':'')+'</div>').join(''):'<div>尚無</div>')+'</div>';
  p.style.display='block'}
 // ===== 路人甲乙丙丁 =====
 const PASSERS=[
@@ -538,7 +576,7 @@ const INTRO={'龍世昌':'話不多，冰箱裡的宵夜總是他默默補上的
 let seenIntro={},phoneMsgs=[{from:'何宛庭',text:'冰箱有芭樂，記得吃。',opts:['好，謝謝媽','等一下吃'],replies:['乖，別放太久。','記得就好。']},{from:'黃郁珊',text:'數學作業第3題你會嗎？',opts:['我教你','我也不會'],replies:['太好了！','那一起想。']}];
 function showIntro(p,cb){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;z-index:140;background:rgba(4,10,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer';const ai=affInfo(p);d.innerHTML='<img src="'+DATA.passerArt[p.id]+'" style="height:55%"><h2 style="color:'+ai.color+'">'+p.name+'</h2><div>'+p.tag+'・'+ai.label+' '+ai.stars+'★'+'</div><p style="padding:0 12%;text-align:center">'+(INTRO[p.name]||'')+'</p><div>點擊繼續</div>';d.onclick=()=>{d.remove();if(cb)cb()};document.getElementById('stage').appendChild(d)}
 function openPhone(){const old=document.getElementById('phoneov');if(old)old.remove();const P=DATA.phone;const d=document.createElement('div');d.id='phoneov';d.style.cssText='position:absolute;inset:2% 4%;z-index:135;color:#3a3226;display:flex;overflow:hidden;background:url('+P['ui-phone-frame']+') center/100% 100% no-repeat;padding:9% 4% 7%';let left='<div style="width:36%;overflow:auto;padding:2px">';PASSERS.filter(p=>p.homeLoc&&phoneMsgs.some(m=>m.from===p.name)).forEach(p=>{const ai=affInfo(p);left+='<div class="phc" data-n="'+p.name+'" style="display:flex;gap:6px;padding:8px 6px;cursor:pointer;margin-bottom:6px;background:url('+P['ui-phone-contact-row']+') center/100% 100% no-repeat;align-items:center"><img src="'+DATA.passerArt[p.id]+'" style="width:34px;height:44px;object-fit:cover;object-position:top;border-radius:50%"><div><b style="color:'+ai.color+'">'+p.name+'</b><br><small>'+p.tag+'・'+ai.label+'</small><br><small>'+ai.stars+'★</small></div></div>'});left+='</div>';d.innerHTML=left+'<div id="phchat" style="flex:1;padding:10px;overflow:auto">點左邊人物看詳情/訊息<button onclick="document.getElementById(\'phoneov\').remove()" style="float:right">✕</button></div>';document.getElementById('stage').appendChild(d);const bub=(t,out)=>'<div style="background:url('+P[out?'ui-phone-bubble-out':'ui-phone-bubble-in']+') center/100% 100% no-repeat;padding:14px 18px;margin:8px '+(out?'0 4px 8px 18%':'0 18% 8px 4px')+';color:#3a3226">'+t+'</div>';d.querySelectorAll('.phc').forEach(el=>el.onclick=()=>{d.querySelectorAll('.phc').forEach(x=>x.style.backgroundImage='url('+P['ui-phone-contact-row']+')');el.style.backgroundImage='url('+P['ui-phone-contact-row-selected']+')';const p=PASSERS.find(x=>x.name===el.dataset.n);const c=document.getElementById('phchat');const m=phoneMsgs.find(x=>x.from===p.name);c.innerHTML='<button onclick="document.getElementById(\'phoneov\').remove()" style="float:right">✕</button><h3 style="margin:2px 0">'+p.name+'</h3><p style="margin:4px 0">'+(INTRO[p.name]||'')+'</p>'+(m?bub(m.text,false)+(m.chosen===undefined?m.opts.map((o,i)=>'<button class="pho" data-i="'+i+'" style="display:block;width:92%;margin:6px auto;padding:12px;border:none;cursor:pointer;color:#3a3226;background:url('+P['ui-phone-reply-btn']+') center/100% 100% no-repeat">'+o+'</button>').join(''):bub(m.opts[m.chosen],true)+bub(m.replies[m.chosen],false)):'<p>尚無訊息</p>');c.querySelectorAll('.pho').forEach(b=>b.onclick=()=>{m.chosen=+b.dataset.i;c.querySelectorAll('.pho').forEach(x=>x.remove());c.innerHTML+=bub(m.opts[m.chosen],true)+bub(m.replies[m.chosen],false)})})}
-setInterval(()=>{let b=document.getElementById('phonebtn');const st=document.getElementById('stage');if(!st)return;if(curLoc==='家'&&!b){b=document.createElement('img');b.id='phonebtn';b.src=DATA.phone['ui-bedside-phone-icon-badge'];b.style.cssText='position:absolute;left:4%;bottom:27%;width:96px;z-index:95;cursor:pointer';b.onclick=openPhone;st.appendChild(b)}if(b)b.style.display=curLoc==='家'?'block':'none'},800);
+setInterval(()=>{let b=document.getElementById('phonebtn');const st=document.getElementById('stage');if(!st)return;if(curLoc==='家'&&!b){b=document.createElement('img');b.id='phonebtn';b.src=DATA.phone['ui-bedside-phone-icon-badge'];b.style.cssText='position:absolute;left:4%;bottom:27%;width:77px;z-index:5;cursor:pointer';b.onclick=openPhone;st.appendChild(b)}if(b)b.style.display=(curLoc==='家'&&!dlgActive)?'block':'none'},800);
 
 // ===== 撿到錢包 + 羅盤檢定 =====
 function roll100(){return Math.floor(Math.random()*100)}
@@ -716,7 +754,7 @@ function newGame(){if(eventLocked){gearStatus('事件進行中，先完成事件
  pi=0;mood=12;day=1;money=999999;curLoc='家';virtue=10;appearance=18;fate=5;jiahuoAff=0;
  walletEventDone=false;walletOwner=null;attrs={...DEFAULT_ATTRS};
  Object.keys(bag).forEach(k=>delete bag[k]);bag['國中課本']=1;PASSERS.forEach(p=>p.affinity=0);
- applyLoadedState();closePanel('gearMenu');talk('三月上旬的早晨。')}
+ applyLoadedState();closePanel('gearMenu');talk('一月上旬的早晨。')}
 // ===== 狀態頁 =====
 const ATTR_DEFS=[
  ['心相',()=>mood,['絕望','失落','普通','開心','燦笑']],
@@ -767,5 +805,5 @@ $('bot').onclick=function(e){
 };
 // ===== 初始 =====
 updateRoom();setMood(mood);spawnPasser();setActions();renderTop();
-talk('三月上旬的早晨。');
+talk('一月上旬的早晨。');
 </script></body></html>
